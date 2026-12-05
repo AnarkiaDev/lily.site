@@ -59,7 +59,7 @@
   var canvas = document.querySelector(".particulas");
   if (canvas && !calmo) {
     var ctx = canvas.getContext("2d");
-    var cores = ["232,160,186", "61,220,132", "245,237,240"];
+    var cores = ["232,160,186", "61,220,132", "60,198,216", "245,237,240"];
     var pontos = [], larg = 0, alt = 0, dpr = 1, rodando = false, mouse = { x: -999, y: -999 };
 
     function medir() {
@@ -73,7 +73,7 @@
         pontos.push({
           x: Math.random() * larg, y: Math.random() * alt,
           vx: (Math.random() - .5) * .25, vy: -.1 - Math.random() * .3,
-          r: .8 + Math.random() * 2.2, cor: cores[i % 3], fase: Math.random() * 6.28
+          r: .8 + Math.random() * 2.2, cor: cores[i % 4], fase: Math.random() * 6.28
         });
       }
     }
@@ -468,4 +468,266 @@
     li.textContent = "Não foi possível carregar a lista de comandos.";
     lista.appendChild(li);
   });
+})();
+
+/* ====================================================================== *
+ * Demo ao vivo do Lily Cleaner
+ * Réplica do app com dados de exemplo: nada é apagado de verdade.
+ * Se usa sozinha (marca, limpa, mostra o "antes e depois") até a pessoa
+ * mexer; depois disso fica nas mãos dela.
+ * ====================================================================== */
+(function () {
+  var raiz = document.querySelector("[data-limpa]");
+  if (!raiz) return;
+  var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var GB = 1e9, MB = 1e6, KB = 1e3;
+  var TOTAL = 312.6 * GB, LIVRE_INICIAL = 118.4 * GB;
+
+  function itensIniciais() {
+    return {
+      limpeza: [
+        { g: "Lixeira", n: "Lixeira da pasta pessoal", d: "48 itens · ~/.local/share/Trash", t: 2.1 * GB, m: true },
+        { g: "Cache dos programas", n: "Firefox", d: "~/.cache/mozilla", t: 812 * MB, m: true },
+        { g: "Cache dos programas", n: "Navegadores do Playwright", d: "baixa de novo quando precisar", t: 687 * MB, m: false },
+        { g: "Cache dos programas", n: "pip (Python)", d: "~/.cache/pip", t: 340 * MB, m: true },
+        { g: "Cache dos programas", n: "Miniaturas de imagens", d: "~/.cache/thumbnails", t: 96 * MB, m: true },
+        { g: "Pacotes órfãos", n: "libllvm17", d: "nenhum programa usa mais", t: 118 * MB, m: true },
+        { g: "Sistema", n: "Registros antigos do sistema", d: "mantém os 100 MB mais recentes", t: 380 * MB, m: true },
+        { g: "Versões antigas do Snap", n: "firefox (versão antiga)", d: "a versão em uso continua instalada", t: 262 * MB, m: true }
+      ],
+      programas: [
+        { n: "scenebuilder", d: "Scene Builder", u: "sem uso desde a instalação", nunca: true, t: 211 * MB, m: false },
+        { n: "cowsay", d: "vaca que fala no terminal", u: "sem uso desde a instalação", nunca: true, t: 93 * KB, m: false },
+        { n: "Kdenlive", d: "editor de vídeo · Flatpak", u: "há 5 meses", t: 410 * MB, m: false },
+        { n: "cmake", d: "sistema de build", u: "há 3 meses", t: 37 * MB, m: false },
+        { n: "wine", d: "roda programas do Windows", u: "há 1 mês", t: 136 * KB, m: false },
+        { n: "geany", d: "editor de código", u: "há 20 dias", t: 3.9 * MB, m: false },
+        { n: "gimp", d: "editor de imagens", u: "ontem", t: 98 * MB, m: false },
+        { n: "git", d: "controle de versão", u: "hoje", t: 22 * MB, m: false }
+      ]
+    };
+  }
+
+  var dados = itensIniciais(), aba = "limpeza", livre = LIVRE_INICIAL, ocupado = false, geracao = 0;
+  var lista = raiz.querySelector(".limpa-lista");
+  var tudo = raiz.querySelector(".limpa-tudo input");
+  var resumo = raiz.querySelector(".limpa-resumo");
+  var botao = raiz.querySelector(".limpa-rodape .limpa-botao");
+  var status = raiz.querySelector(".limpa-status");
+  var banner = raiz.querySelector(".limpa-banner");
+  var livreTxt = raiz.querySelector(".limpa-livre");
+  var depoisTxt = raiz.querySelector(".limpa-depois");
+  var usado = raiz.querySelector(".limpa-usado");
+  var ganho = raiz.querySelector(".limpa-ganho");
+  var confirmar = raiz.querySelector(".limpa-confirmar");
+  var abas = raiz.querySelectorAll("[data-aba]");
+
+  function tamanho(n, preciso) {
+    var u = ["B", "KB", "MB", "GB", "TB"], i = 0;
+    while (n >= 1000 && i < u.length - 1) { n /= 1000; i++; }
+    if (i === 0) return Math.round(n) + " B";
+    return n.toFixed(preciso || n < 100 ? 1 : 0).replace(".", ",") + " " + u[i];
+  }
+  function marcados() { return dados[aba].filter(function (i) { return i.m; }); }
+  function soma(l) { return l.reduce(function (s, i) { return s + i.t; }, 0); }
+
+  function desenharDisco() {
+    var g = soma(marcados());
+    usado.style.width = (100 * (TOTAL - livre) / TOTAL) + "%";
+    ganho.style.left = (100 * (TOTAL - livre - g) / TOTAL) + "%";
+    ganho.style.width = (100 * g / TOTAL) + "%";
+    livreTxt.textContent = tamanho(livre, true) + " livres de " + tamanho(TOTAL);
+    depoisTxt.textContent = g > 0 ? "→ " + tamanho(livre + g, true) + " livres depois (+" + tamanho(g) + ")" : "";
+  }
+
+  function desenhar() {
+    lista.innerHTML = "";
+    var itens = dados[aba];
+    if (!itens.length) {
+      var v = document.createElement("li"); v.className = "limpa-vazio";
+      v.textContent = "Tudo limpo por aqui. ✓"; lista.appendChild(v);
+    }
+    var grupoAtual = null;
+    itens.forEach(function (item) {
+      if (aba === "limpeza" && item.g !== grupoAtual) {
+        grupoAtual = item.g;
+        var cab = document.createElement("li"); cab.className = "limpa-grupo";
+        var doGrupo = itens.filter(function (x) { return x.g === item.g; });
+        cab.innerHTML = "<span></span><span></span>";
+        cab.firstChild.textContent = item.g; cab.lastChild.textContent = tamanho(soma(doGrupo));
+        lista.appendChild(cab);
+      }
+      var li = document.createElement("li");
+      li.className = "limpa-item" + (aba === "programas" ? " limpa-programa" : "");
+      var caixa = document.createElement("input"); caixa.type = "checkbox"; caixa.checked = item.m;
+      caixa.setAttribute("aria-label", item.n);
+      var texto = document.createElement("span");
+      texto.textContent = item.n;
+      var sub = document.createElement("small");
+      if (aba === "programas") {
+        sub.textContent = item.d + " · ";
+        var uso = document.createElement("span");
+        uso.className = "limpa-uso" + (item.nunca ? " nunca" : ""); uso.textContent = item.u;
+        sub.appendChild(uso);
+      } else sub.textContent = item.d;
+      texto.appendChild(sub);
+      var t = document.createElement("b"); t.textContent = tamanho(item.t);
+      li.appendChild(caixa); li.appendChild(texto); li.appendChild(t);
+      li.addEventListener("click", function (e) {
+        if (ocupado) { e.preventDefault(); return; }
+        if (e.target !== caixa) caixa.checked = !caixa.checked;
+        item.m = caixa.checked; atualizar();
+      });
+      item.el = li; item.caixa = caixa;
+      lista.appendChild(li);
+    });
+    atualizar();
+  }
+
+  function atualizar() {
+    var itens = dados[aba], m = marcados(), g = soma(m);
+    tudo.checked = itens.length > 0 && m.length === itens.length;
+    tudo.indeterminate = m.length > 0 && m.length < itens.length;
+    tudo.disabled = !itens.length;
+    if (aba === "limpeza") {
+      resumo.textContent = itens.length ? m.length + " de " + itens.length + (itens.length === 1 ? " item · " : " itens · ") + tamanho(g) : "";
+      botao.textContent = m.length ? "Limpar " + tamanho(g) + " agora" : "Limpar agora";
+    } else {
+      resumo.textContent = m.length + " de " + itens.length + " programas";
+      botao.textContent = m.length ? "Desinstalar " + m.length + " programa" + (m.length > 1 ? "s" : "") + " · " + tamanho(g) : "Desinstalar selecionados";
+    }
+    botao.disabled = !m.length || ocupado;
+    desenharDisco();
+  }
+
+  function trocarAba(nova) {
+    aba = nova;
+    abas.forEach(function (b) { b.setAttribute("aria-selected", b.dataset.aba === nova ? "true" : "false"); });
+    desenhar();
+  }
+
+  function abrirConfirmacao() {
+    var m = marcados();
+    confirmar.querySelector(".limpa-dialogo-titulo").textContent =
+      aba === "limpeza" ? "Limpar estes itens?" : "Desinstalar estes programas?";
+    var ul = confirmar.querySelector("ul"); ul.innerHTML = "";
+    m.forEach(function (i) { var li = document.createElement("li"); li.textContent = "• " + i.n + "  (" + tamanho(i.t) + ")"; ul.appendChild(li); });
+    var aviso = "Espaço liberado: " + tamanho(soma(m)) + ".";
+    if (m.some(function (i) { return i.g === "Lixeira"; })) aviso += " Os arquivos da lixeira não poderão ser recuperados.";
+    if (aba === "programas") aviso += " Antes, o apt simula a remoção: se algo essencial do sistema fosse junto, o Cleaner não deixaria.";
+    confirmar.querySelector("p").textContent = aviso;
+    confirmar.querySelector("[data-confirmar]").textContent = aba === "limpeza" ? "Limpar agora" : "Desinstalar";
+    confirmar.hidden = false;
+  }
+
+  function limpar(fim) {
+    confirmar.hidden = true;
+    ocupado = true;
+    var m = marcados(), g = soma(m), antes = livre, minha = geracao;
+    var passos = aba === "limpeza"
+      ? ["Esvaziando a lixeira…", "Apagando o cache…", "Esperando a senha de administrador…", "Removendo pacotes órfãos…"]
+      : ["Conferindo com o apt o que sairia junto…", "Esperando a senha de administrador…", "Desinstalando…"];
+    atualizar();
+    var k = 0;
+    (function passo() {
+      if (minha !== geracao) return;  // a demo recomeçou no meio
+      if (k < passos.length) { status.textContent = passos[k++]; setTimeout(passo, 650); return; }
+      status.textContent = "";
+      m.forEach(function (i) { if (i.el) i.el.classList.add("saindo"); });
+      setTimeout(function () {
+        if (minha !== geracao) return;
+        dados[aba] = dados[aba].filter(function (i) { return !i.m; });
+        livre += g; ocupado = false;
+        desenhar();
+        banner.textContent = "Pronto! Liberou " + tamanho(g) + ". Disco do sistema: " +
+          tamanho(antes, true) + " → " + tamanho(livre, true) + " livres";
+        banner.classList.remove("mostrar"); void banner.offsetWidth; banner.classList.add("mostrar");
+        if (fim) fim();
+      }, 450);
+    })();
+  }
+
+  function recomecar() {
+    geracao++;
+    dados = itensIniciais(); livre = LIVRE_INICIAL; ocupado = false;
+    banner.classList.remove("mostrar"); confirmar.hidden = true; status.textContent = "";
+    trocarAba("limpeza");
+  }
+
+  // Controles da pessoa
+  tudo.addEventListener("change", function () {
+    var todos = dados[aba].every(function (i) { return i.m; });
+    dados[aba].forEach(function (i) { i.m = !todos; if (i.caixa) i.caixa.checked = !todos; });
+    atualizar();
+  });
+  botao.addEventListener("click", function () { if (!ocupado && marcados().length) abrirConfirmacao(); });
+  confirmar.querySelector("[data-cancelar]").addEventListener("click", function () { confirmar.hidden = true; });
+  confirmar.querySelector("[data-confirmar]").addEventListener("click", function () { limpar(); });
+  abas.forEach(function (b) { b.addEventListener("click", function () { if (!ocupado) trocarAba(b.dataset.aba); }); });
+
+  // Claro / Escuro
+  var botoesModo = raiz.closest(".vitrine").querySelectorAll("[data-modo]");
+  botoesModo.forEach(function (b) {
+    b.addEventListener("click", function () {
+      raiz.classList.toggle("claro", b.dataset.modo === "claro");
+      botoesModo.forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+    });
+  });
+
+  trocarAba("limpeza");
+
+  // Roteiro automático: para assim que a pessoa mexer.
+  if (calmo || !("IntersectionObserver" in window)) return;
+  var auto = true, timer = null, rodando = false;
+  function esperar(ms, f) { timer = setTimeout(function () { if (auto) f(); }, ms); }
+  function parar() { auto = false; clearTimeout(timer); raiz.querySelectorAll(".apertado").forEach(function (b) { b.classList.remove("apertado"); }); }
+  function apertar(b, f) { b.classList.add("apertado"); esperar(180, function () { b.classList.remove("apertado"); f(); }); }
+
+  function roteiro() {
+    recomecar();
+    // começa desmarcado e vai marcando, para a barra "depois" crescer
+    dados.limpeza.forEach(function (i) { i.alvo = i.m; i.m = false; });
+    desenhar();
+    var fila = dados.limpeza.filter(function (i) { return i.alvo; }), k = 0;
+    esperar(900, function marca() {
+      if (k < fila.length) { fila[k].m = true; fila[k].caixa.checked = true; k++; atualizar(); esperar(380, marca); return; }
+      esperar(900, function () {
+        apertar(botao, function () {
+          abrirConfirmacao();
+          esperar(1900, function () {
+            apertar(confirmar.querySelector("[data-confirmar]"), function () {
+              limpar(function () {
+                esperar(2600, function () {
+                  trocarAba("programas");
+                  var progs = dados.programas, j = 0;
+                  esperar(1100, function marcaProg() {
+                    if (j < 2) { progs[j].m = true; progs[j].caixa.checked = true; j++; atualizar(); esperar(700, marcaProg); return; }
+                    esperar(2600, roteiro);
+                  });
+                });
+              });
+            });
+          });
+        });
+      });
+    });
+  }
+
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    raiz.addEventListener(ev, function () {
+      if (!auto) return;
+      parar();
+      if (ocupado) return;
+      confirmar.hidden = true;
+    }, { passive: true, capture: true });
+  });
+
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting && auto && !rodando) { rodando = true; esperar(600, roteiro); }
+      else if (!e.isIntersecting && rodando) { clearTimeout(timer); rodando = false; }
+    });
+  }, { threshold: .35 });
+  obs.observe(raiz);
 })();

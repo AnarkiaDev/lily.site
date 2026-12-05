@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lily: apps leves e gratuitos para Windows e Linux</title>
-  <meta name="description" content="Lily é uma família de apps pequenos e gratuitos: o Lily Player, para ouvir sua música com temas, e o Lily Terminal Assistant, com os comandos do dia a dia do terminal.">
+  <meta name="description" content="Lily é uma família de apps pequenos e gratuitos: o Lily Player, para ouvir sua música com temas, o Lily Terminal Assistant, com os comandos do dia a dia do terminal, e o Lily Cleaner, que limpa o Linux sem medo de quebrar nada.">
   <meta property="og:title" content="Lily: apps leves e gratuitos">
-  <meta property="og:description" content="Lily Player e Lily Terminal Assistant, para Windows e Linux. Feito por Anarkia.">
+  <meta property="og:description" content="Lily Player, Lily Terminal Assistant e Lily Cleaner, para Windows e Linux. Feito por Anarkia.">
   <meta property="og:image" content="img/player-bocchi.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="dados/comandos.json" as="fetch" crossorigin>
@@ -24,6 +24,7 @@
     <nav>
       <a href="#player">Player</a>
       <a href="#assistant">Terminal Assistant</a>
+      <a href="#cleaner">Cleaner</a>
       <a href="#instalar">Como instalar</a>
       <a href="https://github.com/AnarkiaDev" rel="noopener">GitHub</a>
     </nav>
@@ -39,9 +40,9 @@
       <p class="sobretitulo revelar">Gratuito · Código aberto · Windows e Linux</p>
       <h1 class="revelar">
         Apps pequenos para<br>
-        <span class="rotativo" data-frases='["ouvir sua música.", "achar aquele comando.", "o seu dia a dia."]'>o seu dia a dia.</span><span class="cursor" aria-hidden="true"></span>
+        <span class="rotativo" data-frases='["ouvir sua música.", "achar aquele comando.", "limpar o sistema.", "o seu dia a dia."]'>o seu dia a dia.</span><span class="cursor" aria-hidden="true"></span>
       </h1>
-      <p class="lead revelar">Lily é uma família de programas simples e leves: um player de música com temas cheios de personalidade e um assistente com os comandos do terminal sempre à mão.</p>
+      <p class="lead revelar">Lily é uma família de programas simples e leves: um player de música com temas cheios de personalidade, um assistente com os comandos do terminal sempre à mão e um limpador que não quebra o seu Linux.</p>
       <div class="hero-apps revelar">
         <a class="hero-app" href="#player" style="--cor: var(--player)">
           <img src="img/lily-player.svg" alt="" width="48" height="48">
@@ -51,15 +52,19 @@
           <img src="img/lily-terminal.svg" alt="" width="48" height="48">
           <span><strong>Lily Terminal Assistant</strong><small>Comandos do terminal à mão</small></span>
         </a>
+        <a class="hero-app" href="#cleaner" style="--cor: var(--cleaner)">
+          <img src="img/lily-cleaner.svg" alt="" width="48" height="48">
+          <span><strong>Lily Cleaner</strong><small>Limpeza sem medo de quebrar</small></span>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- ======================= NÚMEROS ======================= -->
   <section class="numeros largura revelar" aria-label="Lily em números">
-    <div><strong data-contar="2">0</strong><span>apps</span></div>
+    <div><strong data-contar="3">0</strong><span>apps</span></div>
     <div><strong data-contar="231">0</strong><span>comandos no Assistant</span></div>
-    <div><strong data-contar="18">0</strong><span>temas, somando os dois</span></div>
+    <div><strong data-contar="20">0</strong><span>temas, somando os três</span></div>
     <div><strong>R$&nbsp;<span data-contar="0">0</span></strong><span>pra sempre</span></div>
   </section>
 
@@ -173,6 +178,79 @@
     </figure>
   </section>
 
+  <!-- ======================= CLEANER ======================= -->
+  <section id="cleaner" class="app largura" style="--cor: var(--cleaner)">
+    <div class="app-texto revelar">
+      <div class="app-titulo">
+        <img src="img/lily-cleaner.svg" alt="" width="56" height="56">
+        <div>
+          <h2>Lily Cleaner</h2>
+          <p class="versao">Versão 1.0.0 · só para Linux</p>
+        </div>
+      </div>
+      <p>Limpa o Linux sem aquele medo de apagar a coisa errada pelo terminal. Mostra o que ocupa espaço, quanto vai sobrar livre depois e só apaga o que você confirmar.</p>
+      <ul class="lista">
+        <li>Lixeira, cache dos programas, pacotes órfãos, logs antigos e versões velhas do Snap</li>
+        <li>Seus programas do menos usado para o mais usado, para decidir o que desinstalar</li>
+        <li>Antes de remover um pacote, o apt simula; se algo essencial do sistema fosse junto, ele não deixa</li>
+        <li>Barra do disco com o “antes e depois” e a senha pedida uma vez só</li>
+      </ul>
+      <p class="experimente"><span aria-hidden="true">👉</span> Experimente aqui do lado: marque, desmarque e clique em limpar (é só demonstração, nada é apagado).</p>
+      <div class="downloads">
+        <a class="botao principal" href="https://github.com/AnarkiaDev/lily.cleaner/releases/latest/download/Lily-Cleaner-x86_64.AppImage">
+          <span>Baixar para Linux</span><small>AppImage · 63 MB</small>
+        </a>
+      </div>
+      <a class="link-codigo" href="https://github.com/AnarkiaDev/lily.cleaner" rel="noopener">Ver o código no GitHub →</a>
+    </div>
+
+    <figure class="vitrine revelar">
+      <div class="limpa" data-limpa aria-label="Demonstração do Lily Cleaner">
+        <div class="limpa-cabecalho">
+          <img src="img/lily-cleaner.svg" alt="" width="26" height="26">
+          <span><strong>Lily Cleaner</strong><small>Limpe o sistema sem medo de quebrar nada</small></span>
+          <span class="demo-ao-vivo">demo ao vivo</span>
+        </div>
+        <div class="limpa-disco">
+          <div class="limpa-disco-linha"><strong>Disco do sistema</strong><span class="limpa-livre"></span></div>
+          <div class="limpa-barra" aria-hidden="true"><i class="limpa-usado"></i><i class="limpa-ganho"></i></div>
+          <span class="limpa-depois"></span>
+        </div>
+        <div class="limpa-banner" role="status"></div>
+        <div class="limpa-abas" role="tablist">
+          <button role="tab" data-aba="limpeza" aria-selected="true">Limpeza</button>
+          <button role="tab" data-aba="programas" aria-selected="false">Programas</button>
+        </div>
+        <div class="limpa-painel">
+          <div class="limpa-topo">
+            <label class="limpa-tudo"><input type="checkbox"> Selecionar tudo</label>
+            <span class="limpa-resumo"></span>
+          </div>
+          <ul class="limpa-lista"></ul>
+          <div class="limpa-rodape">
+            <span class="limpa-status"></span>
+            <button class="limpa-botao" type="button"></button>
+          </div>
+        </div>
+        <div class="limpa-confirmar" hidden>
+          <div class="limpa-dialogo" role="dialog" aria-label="Confirmar">
+            <strong class="limpa-dialogo-titulo"></strong>
+            <ul></ul>
+            <p></p>
+            <div class="limpa-dialogo-botoes">
+              <button type="button" data-cancelar>Cancelar</button>
+              <button type="button" data-confirmar class="limpa-botao"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="temas" role="tablist" aria-label="Temas do Lily Cleaner">
+        <button role="tab" aria-selected="true" data-modo="escuro" style="--amostra:#3cc6d8">Escuro</button>
+        <button role="tab" aria-selected="false" data-modo="claro" style="--amostra:#0e7c8c">Claro</button>
+      </figcaption>
+    </figure>
+  </section>
+
   <!-- ======================= INSTALAR ======================= -->
   <section id="instalar" class="instalar largura">
     <h2 class="revelar">Como instalar</h2>
@@ -184,6 +262,7 @@
           <li>Baixe o arquivo <code>.exe</code> e dê dois cliques.</li>
           <li>Se aparecer “O Windows protegeu o computador”, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>. O aviso aparece porque o app é novo e não tem assinatura paga, não por ter algo errado.</li>
           <li>Suas configurações ficam em <code>%APPDATA%\Lily</code>.</li>
+          <li>O Lily Cleaner é só para Linux.</li>
         </ol>
       </article>
       <article class="passo revelar">
