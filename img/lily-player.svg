@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Ícone do Lily Player: nota musical cuja haste floresce num lírio.
+       Cores: paleta do tema Bocchi (padrão do app). -->
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#432a36"/>
+      <stop offset="1" stop-color="#2B1B24"/>
+    </linearGradient>
+    <linearGradient id="petala" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F5EDF0"/>
+      <stop offset="1" stop-color="#E8A0BA"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#fundo)"/>
+  <rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="#4a2f3c" stroke-width="6"/>
+  <g transform="translate(-8 6)">
+    <!-- pétalas de trás -->
+    <path d="M136 108 C116 92 100 70 96 44 C118 52 134 76 136 108 Z" fill="#b78a9c"/>
+    <path d="M136 108 C156 92 172 70 176 44 C154 52 138 76 136 108 Z" fill="#b78a9c"/>
+    <!-- haste e cabeça da nota -->
+    <rect x="130" y="100" width="12" height="100" rx="6" fill="#E8A0BA"/>
+    <ellipse cx="111" cy="198" rx="31" ry="22" transform="rotate(-22 111 198)" fill="#E8A0BA"/>
+    <!-- pétalas da frente, com a ponta curvada para fora -->
+    <path d="M136 112 C112 110 86 96 72 74 C66 64 58 66 58 76 C58 88 70 96 84 100 C102 106 120 110 136 112 Z" fill="url(#petala)"/>
+    <path d="M136 112 C160 110 186 96 200 74 C206 64 214 66 214 76 C214 88 202 96 188 100 C170 106 152 110 136 112 Z" fill="url(#petala)"/>
+    <path d="M136 116 C116 98 114 68 136 40 C158 68 156 98 136 116 Z" fill="#F5EDF0"/>
+  </g>
+</svg>

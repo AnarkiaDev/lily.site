@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lily: apps leves e gratuitos para Windows e Linux</title>
+  <meta name="description" content="Lily é uma família de apps pequenos e gratuitos: o Lily Player, para ouvir sua música com temas, e o Lily Terminal Assistant, com os comandos do dia a dia do terminal.">
+  <meta property="og:title" content="Lily: apps leves e gratuitos">
+  <meta property="og:description" content="Lily Player e Lily Terminal Assistant, para Windows e Linux.">
+  <meta property="og:image" content="img/player-bocchi.webp">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="largura topo-linha">
+    <a class="marca" href="#">
+      <img src="favicon.svg" alt="" width="28" height="28">
+      <span>Lily</span>
+    </a>
+    <nav>
+      <a href="#player">Player</a>
+      <a href="#assistant">Terminal Assistant</a>
+      <a href="#instalar">Como instalar</a>
+      <a href="https://github.com/WRATH818" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero largura">
+    <p class="sobretitulo">Gratuito · Código aberto · Windows e Linux</p>
+    <h1>Apps pequenos para o<br class="so-largo"> seu dia a dia.</h1>
+    <p class="lead">Lily é uma família de programas simples e leves: um player de música com temas cheios de personalidade e um assistente com os comandos do terminal sempre à mão.</p>
+    <div class="hero-apps">
+      <a class="hero-app" href="#player" style="--cor: var(--player)">
+        <img src="img/lily-player.svg" alt="" width="48" height="48">
+        <span><strong>Lily Player</strong><small>Sua música, do seu jeito</small></span>
+      </a>
+      <a class="hero-app" href="#assistant" style="--cor: var(--assistant)">
+        <img src="img/lily-terminal.svg" alt="" width="48" height="48">
+        <span><strong>Lily Terminal Assistant</strong><small>Comandos do terminal à mão</small></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ======================= PLAYER ======================= -->
+  <section id="player" class="app largura" style="--cor: var(--player)">
+    <div class="app-texto">
+      <div class="app-titulo">
+        <img src="img/lily-player.svg" alt="" width="56" height="56">
+        <div>
+          <h2>Lily Player</h2>
+          <p class="versao">Versão 1.0.5</p>
+        </div>
+      </div>
+      <p>Um player para a música que já está no seu computador. Escolha uma pasta, monte suas playlists e troque de tema quando quiser: cada um tem cara, fonte e clima próprios.</p>
+      <ul class="lista">
+        <li>Playlists a partir das suas pastas, com fila e modo aleatório</li>
+        <li>9 temas: Bocchi, Hotline Miami, Matrix, Y2K, DDLC, LCD e mais</li>
+        <li>Miniplayer flutuante, para deixar num cantinho da tela</li>
+        <li>Toca MP3, FLAC, OGG, M4A e outros (motor do VLC, já incluso)</li>
+      </ul>
+      <div class="downloads">
+        <a class="botao principal" href="https://github.com/WRATH818/lily.player/releases/latest/download/Lily-Windows.exe">
+          <span>Baixar para Windows</span><small>.exe · 162 MB</small>
+        </a>
+        <a class="botao" href="https://github.com/WRATH818/lily.player/releases/latest/download/Lily-Linux-x86_64.AppImage">
+          <span>Baixar para Linux</span><small>AppImage · 68 MB</small>
+        </a>
+      </div>
+      <a class="link-codigo" href="https://github.com/WRATH818/lily.player" rel="noopener">Ver o código no GitHub →</a>
+    </div>
+
+    <figure class="vitrine" data-vitrine>
+      <div class="janela">
+        <img src="img/player-bocchi.webp" alt="Lily Player com o tema Bocchi" width="1000" height="720" data-tela>
+      </div>
+      <figcaption class="temas" role="tablist" aria-label="Temas do Lily Player">
+        <button role="tab" aria-selected="true" data-img="img/player-bocchi.webp" data-alt="Lily Player com o tema Bocchi" style="--amostra:#E8A0BA">Bocchi</button>
+        <button role="tab" aria-selected="false" data-img="img/player-hotline-miami.webp" data-alt="Lily Player com o tema Hotline Miami" style="--amostra:#FF00FF">Hotline Miami</button>
+        <button role="tab" aria-selected="false" data-img="img/player-matrix.webp" data-alt="Lily Player com o tema Matrix" style="--amostra:#00FF00">Matrix</button>
+        <button role="tab" aria-selected="false" data-img="img/player-y2k.webp" data-alt="Lily Player com o tema Y2K" style="--amostra:#2E8BFF">Y2K</button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- =================== TERMINAL ASSISTANT =================== -->
+  <section id="assistant" class="app app-invertido largura" style="--cor: var(--assistant)">
+    <div class="app-texto">
+      <div class="app-titulo">
+        <img src="img/lily-terminal.svg" alt="" width="56" height="56">
+        <div>
+          <h2>Lily Terminal Assistant</h2>
+          <p class="versao">Versão 1.0.0</p>
+        </div>
+      </div>
+      <p>Uma janelinha que fica por cima do terminal com os comandos do dia a dia do Linux e do cmd do Windows. Busque pelo que você quer fazer, aperte Enter e o comando já está copiado.</p>
+      <ul class="lista">
+        <li>231 comandos, separados em Linux e Windows, com exemplo de uso</li>
+        <li>Busca em português, sem acento: “copiar arquivo”, “ip”, “wifi”</li>
+        <li>Favoritos e comandos seus, com <kbd>Ctrl</kbd> <kbd>N</kbd></li>
+        <li>Tudo pelo teclado: <kbd>↑</kbd> <kbd>↓</kbd> navega, <kbd>↵</kbd> copia</li>
+      </ul>
+      <div class="downloads">
+        <a class="botao principal" href="https://github.com/WRATH818/lily.terminal_assistant/releases/latest/download/Lily-Terminal-Assistant-Windows.exe">
+          <span>Baixar para Windows</span><small>.exe · 35 MB</small>
+        </a>
+        <a class="botao" href="https://github.com/WRATH818/lily.terminal_assistant/releases/latest/download/Lily-Terminal-Assistant-Linux-x86_64.AppImage">
+          <span>Baixar para Linux</span><small>AppImage · 62 MB</small>
+        </a>
+      </div>
+      <a class="link-codigo" href="https://github.com/WRATH818/lily.terminal_assistant" rel="noopener">Ver o código no GitHub →</a>
+    </div>
+
+    <figure class="vitrine vitrine-estreita" data-vitrine>
+      <div class="janela sem-moldura">
+        <img src="img/assistant-matrix.webp" alt="Lily Terminal Assistant com o tema Matrix" width="503" height="613" data-tela>
+      </div>
+      <figcaption class="temas" role="tablist" aria-label="Temas do Lily Terminal Assistant">
+        <button role="tab" aria-selected="true" data-img="img/assistant-matrix.webp" data-alt="Lily Terminal Assistant com o tema Matrix" style="--amostra:#3ddc84">Matrix</button>
+        <button role="tab" aria-selected="false" data-img="img/assistant-bocchi.webp" data-alt="Lily Terminal Assistant com o tema Bocchi, buscando por ip" style="--amostra:#E8A0BA">Bocchi</button>
+        <button role="tab" aria-selected="false" data-img="img/assistant-hotline-miami.webp" data-alt="Lily Terminal Assistant com o tema Hotline Miami" style="--amostra:#FF3DCB">Hotline</button>
+        <button role="tab" aria-selected="false" data-img="img/assistant-ddlc.webp" data-alt="Lily Terminal Assistant com o tema DDLC, buscando por ip" style="--amostra:#b0306a">DDLC</button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ======================= INSTALAR ======================= -->
+  <section id="instalar" class="instalar largura">
+    <h2>Como instalar</h2>
+    <p class="lead pequeno">Não tem instalador: você baixa um arquivo e abre. Nada vai para fora do seu computador.</p>
+    <div class="passos">
+      <article class="passo">
+        <h3>Windows</h3>
+        <ol>
+          <li>Baixe o arquivo <code>.exe</code> e dê dois cliques.</li>
+          <li>Se aparecer “O Windows protegeu o computador”, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>. O aviso aparece porque o app é novo e não tem assinatura paga, não por ter algo errado.</li>
+          <li>Suas configurações ficam em <code>%APPDATA%\Lily</code>.</li>
+        </ol>
+      </article>
+      <article class="passo">
+        <h3>Linux</h3>
+        <ol>
+          <li>Baixe o arquivo <code>.AppImage</code>.</li>
+          <li>Dê permissão de execução: botão direito → Propriedades → “Permitir executar”, ou no terminal:
+            <pre><code>chmod +x Lily-*.AppImage</code></pre></li>
+          <li>Abra com dois cliques. Suas configurações ficam em <code>~/.config/lily</code>.</li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="largura rodape-linha">
+    <span class="rodape-marca"><img src="favicon.svg" alt="" width="18" height="18"> Lily · feito por <a href="https://github.com/WRATH818" rel="noopener">WRATH818</a></span>
+    <span>Todos os downloads vêm direto das <a href="https://github.com/WRATH818?tab=repositories" rel="noopener">releases no GitHub</a>.</span>
+  </div>
+</footer>
+
+<script>
+  // Troca a imagem da vitrine ao clicar num tema.
+  document.querySelectorAll("[data-vitrine]").forEach(function (vitrine) {
+    var tela = vitrine.querySelector("[data-tela]");
+    var botoes = vitrine.querySelectorAll("[data-img]");
+    botoes.forEach(function (botao) {
+      botao.addEventListener("click", function () {
+        botoes.forEach(function (b) { b.setAttribute("aria-selected", "false"); });
+        botao.setAttribute("aria-selected", "true");
+        tela.src = botao.dataset.img;
+        tela.alt = botao.dataset.alt;
+      });
+    });
+  });
+</script>
+</body>
+</html>
