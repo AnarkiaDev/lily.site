@@ -6,10 +6,12 @@
   <title>Lily: apps leves e gratuitos para Windows e Linux</title>
   <meta name="description" content="Lily é uma família de apps pequenos e gratuitos: o Lily Player, para ouvir sua música com temas, e o Lily Terminal Assistant, com os comandos do dia a dia do terminal.">
   <meta property="og:title" content="Lily: apps leves e gratuitos">
-  <meta property="og:description" content="Lily Player e Lily Terminal Assistant, para Windows e Linux.">
+  <meta property="og:description" content="Lily Player e Lily Terminal Assistant, para Windows e Linux. Feito por Anarkia.">
   <meta property="og:image" content="img/player-bocchi.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="dados/comandos.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
 
@@ -30,30 +32,48 @@
 
 <main>
 
-  <section class="hero largura">
-    <p class="sobretitulo">Gratuito · Código aberto · Windows e Linux</p>
-    <h1>Apps pequenos para o<br class="so-largo"> seu dia a dia.</h1>
-    <p class="lead">Lily é uma família de programas simples e leves: um player de música com temas cheios de personalidade e um assistente com os comandos do terminal sempre à mão.</p>
-    <div class="hero-apps">
-      <a class="hero-app" href="#player" style="--cor: var(--player)">
-        <img src="img/lily-player.svg" alt="" width="48" height="48">
-        <span><strong>Lily Player</strong><small>Sua música, do seu jeito</small></span>
-      </a>
-      <a class="hero-app" href="#assistant" style="--cor: var(--assistant)">
-        <img src="img/lily-terminal.svg" alt="" width="48" height="48">
-        <span><strong>Lily Terminal Assistant</strong><small>Comandos do terminal à mão</small></span>
-      </a>
+  <!-- ======================= TOPO ======================= -->
+  <section class="hero">
+    <canvas class="particulas" aria-hidden="true"></canvas>
+    <div class="largura hero-conteudo">
+      <p class="sobretitulo revelar">Gratuito · Código aberto · Windows e Linux</p>
+      <h1 class="revelar">
+        Apps pequenos para<br>
+        <span class="rotativo" data-frases='["ouvir sua música.", "achar aquele comando.", "o seu dia a dia."]'>o seu dia a dia.</span><span class="cursor" aria-hidden="true"></span>
+      </h1>
+      <p class="lead revelar">Lily é uma família de programas simples e leves: um player de música com temas cheios de personalidade e um assistente com os comandos do terminal sempre à mão.</p>
+      <div class="hero-apps revelar">
+        <a class="hero-app" href="#player" style="--cor: var(--player)">
+          <img src="img/lily-player.svg" alt="" width="48" height="48">
+          <span><strong>Lily Player</strong><small>Sua música, do seu jeito</small></span>
+        </a>
+        <a class="hero-app" href="#assistant" style="--cor: var(--assistant)">
+          <img src="img/lily-terminal.svg" alt="" width="48" height="48">
+          <span><strong>Lily Terminal Assistant</strong><small>Comandos do terminal à mão</small></span>
+        </a>
+      </div>
     </div>
   </section>
 
+  <!-- ======================= NÚMEROS ======================= -->
+  <section class="numeros largura revelar" aria-label="Lily em números">
+    <div><strong data-contar="2">0</strong><span>apps</span></div>
+    <div><strong data-contar="231">0</strong><span>comandos no Assistant</span></div>
+    <div><strong data-contar="18">0</strong><span>temas, somando os dois</span></div>
+    <div><strong>R$&nbsp;<span data-contar="0">0</span></strong><span>pra sempre</span></div>
+  </section>
+
   <!-- ======================= PLAYER ======================= -->
-  <section id="player" class="app largura" style="--cor: var(--player)">
-    <div class="app-texto">
+  <section id="player" class="app largura" style="--cor: #E8A0BA">
+    <div class="app-texto revelar">
       <div class="app-titulo">
         <img src="img/lily-player.svg" alt="" width="56" height="56">
         <div>
           <h2>Lily Player</h2>
-          <p class="versao">Versão 1.0.5</p>
+          <p class="versao">
+            <span class="equalizador" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            Versão 1.0.5
+          </p>
         </div>
       </div>
       <p>Um player para a música que já está no seu computador. Escolha uma pasta, monte suas playlists e troque de tema quando quiser: cada um tem cara, fonte e clima próprios.</p>
@@ -74,36 +94,38 @@
       <a class="link-codigo" href="https://github.com/AnarkiaDev/lily.player" rel="noopener">Ver o código no GitHub →</a>
     </div>
 
-    <figure class="vitrine" data-vitrine>
-      <div class="janela">
-        <img src="img/player-bocchi.webp" alt="Lily Player com o tema Bocchi" width="1000" height="720" data-tela>
+    <figure class="vitrine revelar" data-galeria>
+      <div class="janela inclinavel">
+        <img class="tela ativa" src="img/player-bocchi.webp" alt="Lily Player com o tema Bocchi" width="1000" height="720">
+        <img class="tela" src="img/player-bocchi.webp" alt="" width="1000" height="720" aria-hidden="true">
       </div>
       <figcaption class="temas" role="tablist" aria-label="Temas do Lily Player">
-        <button role="tab" aria-selected="true" data-img="img/player-bocchi.webp" data-alt="Lily Player com o tema Bocchi" style="--amostra:#E8A0BA">Bocchi</button>
-        <button role="tab" aria-selected="false" data-img="img/player-hotline-miami.webp" data-alt="Lily Player com o tema Hotline Miami" style="--amostra:#FF00FF">Hotline Miami</button>
-        <button role="tab" aria-selected="false" data-img="img/player-matrix.webp" data-alt="Lily Player com o tema Matrix" style="--amostra:#00FF00">Matrix</button>
-        <button role="tab" aria-selected="false" data-img="img/player-y2k.webp" data-alt="Lily Player com o tema Y2K" style="--amostra:#2E8BFF">Y2K</button>
+        <button role="tab" aria-selected="true" data-img="img/player-bocchi.webp" data-nome="Bocchi" style="--amostra:#E8A0BA">Bocchi</button>
+        <button role="tab" aria-selected="false" data-img="img/player-hotline-miami.webp" data-nome="Hotline Miami" style="--amostra:#FF3DCB">Hotline Miami</button>
+        <button role="tab" aria-selected="false" data-img="img/player-matrix.webp" data-nome="Matrix" style="--amostra:#00FF00">Matrix</button>
+        <button role="tab" aria-selected="false" data-img="img/player-y2k.webp" data-nome="Y2K" style="--amostra:#2E8BFF">Y2K</button>
       </figcaption>
     </figure>
   </section>
 
   <!-- =================== TERMINAL ASSISTANT =================== -->
   <section id="assistant" class="app app-invertido largura" style="--cor: var(--assistant)">
-    <div class="app-texto">
+    <div class="app-texto revelar">
       <div class="app-titulo">
         <img src="img/lily-terminal.svg" alt="" width="56" height="56">
         <div>
           <h2>Lily Terminal Assistant</h2>
-          <p class="versao">Versão 1.0.0</p>
+          <p class="versao">Versão 1.0.1</p>
         </div>
       </div>
       <p>Uma janelinha que fica por cima do terminal com os comandos do dia a dia do Linux e do cmd do Windows. Busque pelo que você quer fazer, aperte Enter e o comando já está copiado.</p>
       <ul class="lista">
         <li>231 comandos, separados em Linux e Windows, com exemplo de uso</li>
-        <li>Busca em português, sem acento: “copiar arquivo”, “ip”, “wifi”</li>
+        <li>Busca em português, do jeito que você fala: “matar processo”, “espaço em disco”</li>
         <li>Favoritos e comandos seus, com <kbd>Ctrl</kbd> <kbd>N</kbd></li>
         <li>Tudo pelo teclado: <kbd>↑</kbd> <kbd>↓</kbd> navega, <kbd>↵</kbd> copia</li>
       </ul>
+      <p class="experimente"><span aria-hidden="true">👉</span> Experimente aqui do lado: é a mesma lista e a mesma busca do app.</p>
       <div class="downloads">
         <a class="botao principal" href="https://github.com/AnarkiaDev/lily.terminal_assistant/releases/latest/download/Lily-Terminal-Assistant-Windows.exe">
           <span>Baixar para Windows</span><small>.exe · 35 MB</small>
@@ -115,25 +137,48 @@
       <a class="link-codigo" href="https://github.com/AnarkiaDev/lily.terminal_assistant" rel="noopener">Ver o código no GitHub →</a>
     </div>
 
-    <figure class="vitrine vitrine-estreita" data-vitrine>
-      <div class="janela sem-moldura">
-        <img src="img/assistant-matrix.webp" alt="Lily Terminal Assistant com o tema Matrix" width="503" height="613" data-tela>
+    <figure class="vitrine vitrine-estreita revelar">
+      <div class="demo" data-demo aria-label="Demonstração do Lily Terminal Assistant">
+        <div class="demo-cabecalho">
+          <span class="demo-logo">&gt;_</span>
+          <strong>Lily</strong><span class="demo-sub">Terminal Assistant</span>
+          <span class="demo-ao-vivo">demo ao vivo</span>
+        </div>
+        <label class="demo-busca">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" placeholder="Buscar comando, descrição ou categoria" autocomplete="off" spellcheck="false" aria-label="Buscar comando">
+          <span class="demo-contador"></span>
+        </label>
+        <div class="demo-segmentos" role="tablist">
+          <button role="tab" data-sistema="linux" aria-selected="true">Linux <span></span></button>
+          <button role="tab" data-sistema="windows" aria-selected="false">Windows <span></span></button>
+        </div>
+        <ul class="demo-lista" role="listbox" aria-label="Comandos"></ul>
+        <div class="demo-exemplo">
+          <small>EXEMPLO</small>
+          <code></code>
+        </div>
+        <div class="demo-rodape">
+          <span class="demo-dicas"><kbd>↑↓</kbd> navegar <kbd>↵</kbd> copiar</span>
+          <span class="demo-status" role="status"></span>
+        </div>
       </div>
       <figcaption class="temas" role="tablist" aria-label="Temas do Lily Terminal Assistant">
-        <button role="tab" aria-selected="true" data-img="img/assistant-matrix.webp" data-alt="Lily Terminal Assistant com o tema Matrix" style="--amostra:#3ddc84">Matrix</button>
-        <button role="tab" aria-selected="false" data-img="img/assistant-bocchi.webp" data-alt="Lily Terminal Assistant com o tema Bocchi, buscando por ip" style="--amostra:#E8A0BA">Bocchi</button>
-        <button role="tab" aria-selected="false" data-img="img/assistant-hotline-miami.webp" data-alt="Lily Terminal Assistant com o tema Hotline Miami" style="--amostra:#FF3DCB">Hotline</button>
-        <button role="tab" aria-selected="false" data-img="img/assistant-ddlc.webp" data-alt="Lily Terminal Assistant com o tema DDLC, buscando por ip" style="--amostra:#b0306a">DDLC</button>
+        <button role="tab" aria-selected="true" data-tema="Matrix" style="--amostra:#3ddc84">Matrix</button>
+        <button role="tab" aria-selected="false" data-tema="Bocchi" style="--amostra:#E8A0BA">Bocchi</button>
+        <button role="tab" aria-selected="false" data-tema="Hotline Miami" style="--amostra:#FF3DCB">Hotline</button>
+        <button role="tab" aria-selected="false" data-tema="DDLC" style="--amostra:#b0306a">DDLC</button>
+        <button role="tab" aria-selected="false" data-tema="LCD" style="--amostra:#9bbc0f">LCD</button>
       </figcaption>
     </figure>
   </section>
 
   <!-- ======================= INSTALAR ======================= -->
   <section id="instalar" class="instalar largura">
-    <h2>Como instalar</h2>
-    <p class="lead pequeno">Não tem instalador: você baixa um arquivo e abre. Nada vai para fora do seu computador.</p>
+    <h2 class="revelar">Como instalar</h2>
+    <p class="lead pequeno revelar">Não tem instalador: você baixa um arquivo e abre. Nada vai para fora do seu computador.</p>
     <div class="passos">
-      <article class="passo">
+      <article class="passo revelar">
         <h3>Windows</h3>
         <ol>
           <li>Baixe o arquivo <code>.exe</code> e dê dois cliques.</li>
@@ -141,7 +186,7 @@
           <li>Suas configurações ficam em <code>%APPDATA%\Lily</code>.</li>
         </ol>
       </article>
-      <article class="passo">
+      <article class="passo revelar">
         <h3>Linux</h3>
         <ol>
           <li>Baixe o arquivo <code>.AppImage</code>.</li>
@@ -162,20 +207,5 @@
   </div>
 </footer>
 
-<script>
-  // Troca a imagem da vitrine ao clicar num tema.
-  document.querySelectorAll("[data-vitrine]").forEach(function (vitrine) {
-    var tela = vitrine.querySelector("[data-tela]");
-    var botoes = vitrine.querySelectorAll("[data-img]");
-    botoes.forEach(function (botao) {
-      botao.addEventListener("click", function () {
-        botoes.forEach(function (b) { b.setAttribute("aria-selected", "false"); });
-        botao.setAttribute("aria-selected", "true");
-        tela.src = botao.dataset.img;
-        tela.alt = botao.dataset.alt;
-      });
-    });
-  });
-</script>
 </body>
 </html>
