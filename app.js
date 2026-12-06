@@ -59,7 +59,7 @@
   var canvas = document.querySelector(".particulas");
   if (canvas && !calmo) {
     var ctx = canvas.getContext("2d");
-    var cores = ["232,160,186", "61,220,132", "60,198,216", "245,237,240"];
+    var cores = ["232,160,186", "61,220,132", "60,198,216", "240,163,94", "245,237,240"];
     var pontos = [], larg = 0, alt = 0, dpr = 1, rodando = false, mouse = { x: -999, y: -999 };
 
     function medir() {
@@ -73,7 +73,7 @@
         pontos.push({
           x: Math.random() * larg, y: Math.random() * alt,
           vx: (Math.random() - .5) * .25, vy: -.1 - Math.random() * .3,
-          r: .8 + Math.random() * 2.2, cor: cores[i % 4], fase: Math.random() * 6.28
+          r: .8 + Math.random() * 2.2, cor: cores[i % cores.length], fase: Math.random() * 6.28
         });
       }
     }
@@ -727,6 +727,320 @@
     entradas.forEach(function (e) {
       if (e.isIntersecting && auto && !rodando) { rodando = true; esperar(600, roteiro); }
       else if (!e.isIntersecting && rodando) { clearTimeout(timer); rodando = false; }
+    });
+  }, { threshold: .35 });
+  obs.observe(raiz);
+})();
+
+
+/* ====================================================================== *
+ * Demo do Lily Vinyl: arrumar a pasta e a estante com a vitrola.
+ * Artistas, álbuns e capas são inventados; nada aqui toca som de verdade.
+ * ====================================================================== */
+(function () {
+  var raiz = document.querySelector("[data-vinil]");
+  if (!raiz) return;
+  var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var ALBUNS = [
+    { t: "Noites de Neon", a: "Aurora Lenta", ano: 2023, c1: "#ff5fa2", c2: "#3b1e6e", f: "sol", faixas: ["Noites de Neon", "Avenida", "Cinco da Manhã"] },
+    { t: "Verão de Papel", a: "Os Ventiladores", ano: 2019, c1: "#ffd36b", c2: "#ff7a45", f: "listras", faixas: ["Verão de Papel", "Picolé", "Praia Deserta"] },
+    { t: "Órbita", a: "DJ Cometa", ano: 2024, c1: "#3ad1ff", c2: "#0b1d4a", f: "orbita", faixas: ["Órbita", "Gravidade Zero", "Poeira de Estrela"] },
+    { t: "Farol", a: "Maré Alta", ano: 2021, c1: "#64e0b5", c2: "#0d4a52", f: "onda", faixas: ["Farol", "Ressaca", "Barco a Vela"] },
+    { t: "Cartas ao Mar", a: "Luna Vega", ano: 2022, c1: "#c7a6ff", c2: "#2d2350", f: "lua", faixas: ["Cartas ao Mar", "Maré Vazia", "Até Amanhã"] },
+    { t: "Fita Cassete", a: "Banda Garagem", ano: 2018, c1: "#f0a35e", c2: "#5a2a14", f: "fita", faixas: ["Fita Cassete", "Garagem", "Último Ensaio"] }
+  ];
+  // sit: achei (verde, marcada) · olhar (amarela, desmarcada) · ja (já está certa)
+  function musicasIniciais() {
+    return [
+      { agora: "03_aurora lenta - noites de neon (official video).mp3", fica: "Aurora Lenta - Noites de Neon.mp3", sit: "achei", txt: "✓ Achei", al: 0 },
+      { agora: "verao de papel.mp3", fica: "Os Ventiladores - Verão de Papel.mp3", sit: "olhar", txt: "⚠ Conferir", al: 1 },
+      { agora: "dj cometa-ORBITA_(prod. lunar).mp3", fica: "DJ Cometa - Órbita.mp3", sit: "achei", txt: "✓ Achei", al: 2 },
+      { agora: "Maré Alta - Farol.mp3", fica: "Maré Alta - Farol.mp3", sit: "ja", txt: "✓ Já arrumada", al: 3 },
+      { agora: "luna vega - cartas ao mar (ao vivo no quarto).mp3", fica: "Luna Vega - Cartas ao Mar.mp3", sit: "olhar", txt: "🎬 Achei em vídeo", al: 4 },
+      { agora: "Banda Garagem - Fita Cassete (1).mp3", fica: "Banda Garagem - Fita Cassete.mp3", sit: "achei", txt: "✓ Achei", al: 5 }
+    ];
+  }
+
+  var lista = raiz.querySelector(".vinil-lista");
+  var statusTxt = raiz.querySelector(".vinil-status-texto");
+  var girando = raiz.querySelector(".vinil-girando");
+  var bArrumar = raiz.querySelector("[data-arrumar]");
+  var bDesfazer = raiz.querySelector("[data-desfazer]");
+  var estante = raiz.querySelector(".vinil-estante");
+  var toca = raiz.querySelector(".vinil-toca");
+  var disco = raiz.querySelector(".vinil-disco.grande");
+  var rotulo = raiz.querySelector(".vinil-rotulo");
+  var braco = raiz.querySelector(".vinil-braco");
+  var plinto = raiz.querySelector(".vinil-plinto");
+  var faixasEl = raiz.querySelector(".vinil-faixas");
+  var previaTxt = raiz.querySelector(".vinil-previa-texto");
+  var previaBarra = raiz.querySelector(".vinil-previa-barra i");
+
+  var musicas = [], procurando = false, timerBusca = null, geracao = 0;
+
+  function capa(al, extra) {
+    var a = ALBUNS[al], el = document.createElement("div");
+    el.className = "vinil-capa capa-" + a.f + (extra ? " " + extra : "");
+    el.style.setProperty("--c1", a.c1); el.style.setProperty("--c2", a.c2);
+    return el;
+  }
+
+  /* ------------------------------ aba Arrumar ------------------------------ */
+  function desenharLista() {
+    lista.textContent = "";
+    musicas.forEach(function (m) {
+      var li = document.createElement("li");
+      li.className = "vinil-item";
+      var caixa = document.createElement("input");
+      caixa.type = "checkbox"; caixa.setAttribute("aria-label", "Arrumar " + m.agora);
+      caixa.addEventListener("change", function () { m.marcada = caixa.checked; atualizar(); });
+      var nomes = document.createElement("div"); nomes.className = "vinil-nomes";
+      var agora = document.createElement("span"); agora.textContent = m.agora; agora.title = m.agora;
+      var fica = document.createElement("b");
+      var sit = document.createElement("span"); sit.className = "vinil-sit";
+      nomes.append(agora, fica);
+      var vazia = document.createElement("div"); vazia.className = "vinil-capa vazia"; vazia.textContent = "♪";
+      li.append(caixa, vazia, nomes, sit);
+      m.el = { li: li, caixa: caixa, fica: fica, sit: sit, capa: vazia, agora: agora };
+      lista.appendChild(li);
+      pintar(m);
+    });
+  }
+
+  function pintar(m) {
+    var e = m.el;
+    e.li.className = "vinil-item" + (m.achada && m.sit === "olhar" && !m.feita ? " amarela" : "") + (m.feita ? " feito" : "");
+    if (!m.achada) {
+      e.sit.textContent = "Procurando…"; e.sit.className = "vinil-sit";
+      e.fica.textContent = "…"; e.caixa.disabled = true; return;
+    }
+    if (e.capa.classList.contains("vazia")) {
+      var nova = capa(m.al); e.capa.replaceWith(nova); e.capa = nova;
+    }
+    e.fica.textContent = m.fica; e.fica.title = m.fica;
+    if (m.feita) { e.sit.textContent = "✓ Arrumada"; e.sit.className = "vinil-sit achei"; e.caixa.disabled = true; e.caixa.checked = false; return; }
+    e.sit.textContent = m.txt;
+    e.sit.className = "vinil-sit " + (m.sit === "achei" ? "achei" : m.sit === "olhar" ? "olhar" : "");
+    e.caixa.disabled = m.sit === "ja";
+    e.caixa.checked = !!m.marcada;
+  }
+
+  function marcadas() { return musicas.filter(function (m) { return m.marcada && !m.feita && m.sit !== "ja"; }); }
+
+  function atualizar() {
+    var n = marcadas().length;
+    bArrumar.textContent = n ? "Arrumar " + n + " música" + (n > 1 ? "s" : "") : "Arrumar agora";
+    bArrumar.disabled = procurando || !n;
+    bDesfazer.disabled = procurando || !musicas.some(function (m) { return m.feita; });
+  }
+
+  function procurar() {
+    var g = ++geracao;
+    clearTimeout(timerBusca);
+    musicas = musicasIniciais();
+    procurando = true;
+    girando.classList.add("ativo");
+    desenharLista();
+    var k = 0;
+    (function proxima() {
+      if (g !== geracao) return;
+      if (k < musicas.length) {
+        statusTxt.textContent = "Procurando " + (k + 1) + " de " + musicas.length + ": " + musicas[k].agora;
+        timerBusca = setTimeout(function () {
+          if (g !== geracao) return;
+          var m = musicas[k];
+          m.achada = true; m.marcada = m.sit === "achei";
+          pintar(m);
+          m.el.li.classList.add("surgiu");
+          k++; atualizar(); proxima();
+        }, calmo ? 0 : 420);
+        return;
+      }
+      procurando = false;
+      girando.classList.remove("ativo");
+      resumo();
+      atualizar();
+    })();
+  }
+
+  function resumo() {
+    var pra = musicas.filter(function (m) { return m.sit === "achei" && !m.feita; }).length;
+    var certas = musicas.filter(function (m) { return m.sit === "ja" || m.feita; }).length;
+    var olhar = musicas.filter(function (m) { return m.sit === "olhar" && !m.feita; }).length;
+    var partes = [];
+    if (pra) partes.push(pra + " pra arrumar");
+    if (certas) partes.push(certas + (certas > 1 ? " já estão certas" : " já está certa"));
+    if (olhar) partes.push(olhar + " pra você olhar");
+    statusTxt.textContent = "Pronto! " + musicas.length + " músicas: " + partes.join(", ") + ".";
+  }
+
+  function arrumar() {
+    var feitas = marcadas();
+    if (!feitas.length) return;
+    feitas.forEach(function (m, i) {
+      setTimeout(function () { m.feita = true; m.marcada = false; pintar(m); atualizar(); }, calmo ? 0 : i * 160);
+    });
+    setTimeout(function () {
+      statusTxt.textContent = feitas.length + " música" + (feitas.length > 1 ? "s arrumadas" : " arrumada") + ". Nada foi apagado; dá pra desfazer.";
+      atualizar();
+    }, calmo ? 0 : feitas.length * 160 + 100);
+  }
+
+  function desfazer() {
+    musicas.forEach(function (m) { if (m.feita) { m.feita = false; m.marcada = m.sit === "achei"; pintar(m); } });
+    statusTxt.textContent = "Desfeito: os arquivos voltaram como estavam.";
+    atualizar();
+  }
+
+  bArrumar.addEventListener("click", arrumar);
+  bDesfazer.addEventListener("click", desfazer);
+
+  /* ------------------------------ abas e tema ------------------------------ */
+  var abas = raiz.querySelectorAll("[data-aba]");
+  function trocarAba(nome) {
+    abas.forEach(function (b) { b.setAttribute("aria-selected", b.dataset.aba === nome ? "true" : "false"); });
+    raiz.querySelectorAll("[data-painel]").forEach(function (p) { p.hidden = p.dataset.painel !== nome; });
+    if (nome !== "biblioteca") fecharVitrola();
+  }
+  abas.forEach(function (b) { b.addEventListener("click", function () { trocarAba(b.dataset.aba); }); });
+
+  var figura = raiz.closest("figure");
+  var modos = figura ? figura.querySelectorAll("[data-modo]") : [];
+  modos.forEach(function (b) {
+    b.addEventListener("click", function () {
+      modos.forEach(function (o) { o.setAttribute("aria-selected", o === b ? "true" : "false"); });
+      raiz.classList.toggle("claro", b.dataset.modo === "claro");
+    });
+  });
+
+  /* ------------------------------ estante ------------------------------ */
+  var albunsEl = [];
+  [ [0, 1, 2], [3, 4, 5] ].forEach(function (linha) {
+    var prat = document.createElement("div"); prat.className = "vinil-prateleira";
+    linha.forEach(function (i) {
+      var a = ALBUNS[i];
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "vinil-album";
+      b.setAttribute("aria-label", a.t + ", de " + a.a + ": abrir na vitrola");
+      var d = document.createElement("div"); d.className = "vinil-disco";
+      d.style.setProperty("--c1", a.c1); d.style.setProperty("--c2", a.c2);
+      var legenda = document.createElement("small");
+      var titulo = document.createElement("b"); titulo.textContent = a.t;
+      legenda.append(titulo, document.createTextNode(a.a));
+      b.append(d, capa(i), legenda);
+      b.addEventListener("click", function () { abrirVitrola(i); });
+      albunsEl.push(b);
+      prat.appendChild(b);
+    });
+    estante.appendChild(prat);
+  });
+
+  /* ------------------------------ vitrola ------------------------------ */
+  var PREVIA = 20, albumAtual = -1, faixa = 0, pos = 0, tocando = false, timerToca = null;
+
+  function medirBraco() {
+    // o braço vai do pino (canto de cima) até perto do centro do disco
+    braco.style.setProperty("--braco", Math.round(plinto.clientWidth * 0.62) + "px");
+  }
+  function mostrarPosicao() {
+    var s = Math.floor(pos);
+    previaTxt.textContent = (tocando ? "▶ " : "❚❚ ") + "Prévia · 0:" + String(s).padStart(2, "0") + " / 0:20";
+    previaBarra.style.width = (pos / PREVIA * 100) + "%";
+    // descansando: 0°; no disco: de 22° (borda) a 34° (perto do rótulo)
+    var ang = tocando || pos > 0 ? 22 + 12 * (pos / PREVIA) : 0;
+    braco.style.setProperty("--angulo", ang + "deg");
+    disco.classList.toggle("gira", tocando);
+  }
+  function tocar() {
+    clearInterval(timerToca);
+    tocando = true; mostrarPosicao();
+    timerToca = setInterval(function () {
+      pos += 0.25;
+      if (pos >= PREVIA) { pos = 0; tocando = false; clearInterval(timerToca); }
+      mostrarPosicao();
+    }, 250);
+  }
+  function pausar() { tocando = false; clearInterval(timerToca); mostrarPosicao(); }
+  function escolherFaixa(i) {
+    faixa = i; pos = 0;
+    faixasEl.querySelectorAll("li").forEach(function (li, k) { li.classList.toggle("atual", k === i); });
+    tocar();
+  }
+  function abrirVitrola(i) {
+    albumAtual = i;
+    var a = ALBUNS[i];
+    rotulo.textContent = "";
+    rotulo.appendChild(capa(i)).style.cssText += ";position:absolute;inset:0";
+    raiz.querySelector(".vinil-info .vinil-album").textContent = a.t;
+    raiz.querySelector(".vinil-artista").textContent = a.a + " · " + a.ano;
+    faixasEl.textContent = "";
+    a.faixas.forEach(function (nome, k) {
+      var li = document.createElement("li"); li.textContent = nome;
+      li.addEventListener("click", function () { escolherFaixa(k); });
+      faixasEl.appendChild(li);
+    });
+    estante.hidden = true;
+    toca.hidden = false;
+    medirBraco();
+    pos = 0; tocando = false; mostrarPosicao();
+    setTimeout(function () { if (albumAtual === i) escolherFaixa(0); }, calmo ? 0 : 450);
+  }
+  function fecharVitrola() {
+    pausar(); pos = 0; albumAtual = -1;
+    if (!toca.hidden) mostrarPosicao();
+    toca.hidden = true;
+    estante.hidden = false;
+  }
+  plinto.addEventListener("click", function () { if (tocando) pausar(); else tocar(); });
+  raiz.querySelector(".vinil-voltar").addEventListener("click", fecharVitrola);
+  window.addEventListener("resize", function () { if (!toca.hidden) medirBraco(); });
+
+  procurar();
+
+  /* ------------------------------ roteiro automático ------------------------------ */
+  // Mostra tudo sozinho e para assim que a pessoa mexer.
+  if (calmo || !("IntersectionObserver" in window)) return;
+  var auto = true, timer = null, rodando = false;
+  function esperar(ms, f) { timer = setTimeout(function () { if (auto) f(); }, ms); }
+  function apertar(b, f) { b.classList.add("apertado"); esperar(180, function () { b.classList.remove("apertado"); f(); }); }
+  function parar() {
+    auto = false; clearTimeout(timer);
+    albunsEl.forEach(function (b) { b.classList.remove("foco"); });
+    raiz.querySelectorAll(".apertado").forEach(function (b) { b.classList.remove("apertado"); });
+  }
+
+  function roteiro() {
+    trocarAba("arrumar");
+    procurar();
+    esperar(musicas.length * 420 + 1600, function () {
+      apertar(bArrumar, function () {
+        arrumar();
+        esperar(2800, function () {
+          trocarAba("biblioteca");
+          var ordem = [2, 0, 4], k = 0;
+          esperar(700, function foco() {
+            albunsEl.forEach(function (b) { b.classList.remove("foco"); });
+            if (k < ordem.length) { albunsEl[ordem[k]].classList.add("foco"); k++; esperar(1500, foco); return; }
+            abrirVitrola(4);
+            esperar(7500, function () {
+              fecharVitrola();
+              esperar(1200, roteiro);
+            });
+          });
+        });
+      });
+    });
+  }
+
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    raiz.addEventListener(ev, function () { if (auto) parar(); }, { passive: true, capture: true });
+  });
+
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting && auto && !rodando) { rodando = true; esperar(500, roteiro); }
+      else if (!e.isIntersecting && rodando) { clearTimeout(timer); rodando = false; pausar(); }
     });
   }, { threshold: .35 });
   obs.observe(raiz);
