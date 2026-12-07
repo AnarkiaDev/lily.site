@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <!-- Marca do ecossistema Lily: o lírio que aparece em todos os apps,
        com uma pétala na cor de cada app.
-       Centro: Player (rosa) · frente: Assistant (verde) e Cesta (amarelo)
-       · trás: Cleaner (azul-piscina) e Vinyl (laranja). -->
+       Centro: Player (rosa), com o mark (vermelho) atrás dele
+       · frente: Assistant (verde) e Cesta (amarelo)
+       · trás: Cleaner (azul-piscina) e Vinyl (laranja).
+       Seis pétalas, como um lírio de verdade. -->
   <defs>
     <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#211c26"/>
@@ -13,10 +15,12 @@
     <linearGradient id="cesta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c2"/><stop offset="1" stop-color="#FFD43B"/></linearGradient>
     <linearGradient id="cleaner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff3fa"/><stop offset="1" stop-color="#3cc6d8"/></linearGradient>
     <linearGradient id="vinyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9b8"/><stop offset="1" stop-color="#f0a35e"/></linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a8f"/><stop offset=".55" stop-color="#D6403A"/></linearGradient>
   </defs>
   <rect width="256" height="256" rx="56" fill="url(#fundo)"/>
   <rect x="3" y="3" width="250" height="250" rx="53" fill="none" stroke="#2a2530" stroke-width="6"/>
-  <g transform="translate(-46 -12) scale(1.28)">
+  <g transform="translate(-46 4) scale(1.276)">
+    <path d="M136 112 C108 92 110 52 136 22 C162 52 164 92 136 112 Z" fill="url(#mark)"/>
     <path d="M136 108 C116 92 100 70 96 44 C118 52 134 76 136 108 Z" fill="url(#cleaner)"/>
     <path d="M136 108 C156 92 172 70 176 44 C154 52 138 76 136 108 Z" fill="url(#vinyl)"/>
     <path d="M136 112 C112 110 86 96 72 74 C66 64 58 66 58 76 C58 88 70 96 84 100 C102 106 120 110 136 112 Z" fill="url(#assistant)"/>

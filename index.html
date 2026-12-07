@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lily: apps leves e gratuitos para Windows e Linux</title>
-  <meta name="description" content="Lily é uma família de apps pequenos e gratuitos: o Lily Player, para ouvir sua música com temas, o Lily Terminal Assistant, com os comandos do dia a dia do terminal, o Lily Cleaner, que limpa o Linux sem medo de quebrar nada, e o Lily Vinyl, que arruma a sua pasta de músicas.">
+  <meta name="description" content="Lily é uma família de apps pequenos e gratuitos: o Lily Player, para ouvir sua música com temas, o Lily Terminal Assistant, com os comandos do dia a dia do terminal, o Lily Cleaner, que limpa o Linux sem medo de quebrar nada, o Lily Vinyl, que arruma a sua pasta de músicas, o lily.cesta, a lista do mercado da família, e o lily.mark, que guarda onde você parou na série.">
   <meta property="og:title" content="Lily: apps leves e gratuitos">
-  <meta property="og:description" content="Lily Player, Lily Terminal Assistant, Lily Cleaner e Lily Vinyl, para Windows e Linux. Feito por Anarkia.">
+  <meta property="og:description" content="Lily Player, Lily Terminal Assistant, Lily Cleaner, Lily Vinyl, lily.cesta e lily.mark, para Windows, Linux e celular. Feito por Anarkia.">
   <meta property="og:image" content="https://lily-ecosystem.pages.dev/img/player-bocchi.webp">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lily-ecosystem.pages.dev/">
@@ -129,6 +129,24 @@
         "price": "0",
         "priceCurrency": "BRL"
       }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "lily.mark",
+      "url": "https://lily-ecosystem.pages.dev/#mark",
+      "description": "Guarda o episódio e o minuto em que você parou numa série ou num filme, e mostra onde cada um parou quando vocês assistem junto.",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Android, iOS, Windows, Linux (navegador)",
+      "softwareVersion": "1.0.0",
+      "installUrl": "https://lily-mark.pages.dev/",
+      "author": {
+        "@id": "https://lily-ecosystem.pages.dev/#anarkia"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
     }
   ]
 }
@@ -139,6 +157,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
   <script type="module" src="cesta-demo.js"></script>
+  <script type="module" src="mark-demo.js"></script>
 </head>
 <body>
 
@@ -154,6 +173,7 @@
       <a href="#cleaner">Cleaner</a>
       <a href="#vinyl">Vinyl</a>
       <a href="#cesta">Cesta</a>
+      <a href="#mark">Mark</a>
       <a href="#instalar">Como instalar</a>
       <a href="https://github.com/AnarkiaDev" rel="noopener">GitHub</a>
     </nav>
@@ -169,9 +189,9 @@
       <p class="sobretitulo revelar">Gratuito · Código aberto · Windows, Linux e celular</p>
       <h1 class="revelar">
         Apps pequenos para<br>
-        <span class="rotativo" data-frases='["ouvir sua música.", "achar aquele comando.", "limpar o sistema.", "arrumar sua coleção.", "fazer a lista do mercado.", "o seu dia a dia."]'>o seu dia a dia.</span><span class="cursor" aria-hidden="true"></span>
+        <span class="rotativo" data-frases='["ouvir sua música.", "achar aquele comando.", "limpar o sistema.", "arrumar sua coleção.", "fazer a lista do mercado.", "lembrar onde parou na série.", "o seu dia a dia."]'>o seu dia a dia.</span><span class="cursor" aria-hidden="true"></span>
       </h1>
-      <p class="lead revelar">Lily é uma família de programas simples e leves: um player de música com temas cheios de personalidade, um assistente com os comandos do terminal sempre à mão, um limpador que não quebra o seu Linux, um organizador que transforma a sua pasta de músicas numa coleção de discos e uma lista de compras que a família inteira usa junto, pelo celular.</p>
+      <p class="lead revelar">Lily é uma família de programas simples e leves: um player de música com temas cheios de personalidade, um assistente com os comandos do terminal sempre à mão, um limpador que não quebra o seu Linux, um organizador que transforma a sua pasta de músicas numa coleção de discos, uma lista de compras que a família inteira usa junto, pelo celular, e um marcador que guarda o episódio e o minuto em que você parou.</p>
       <div class="hero-apps revelar">
         <a class="hero-app" href="#player" style="--cor: var(--player)">
           <img src="img/lily-player.svg" alt="" width="48" height="48">
@@ -193,6 +213,10 @@
           <img src="img/lily-cesta.svg" alt="" width="48" height="48">
           <span><strong>lily.cesta</strong><small>A lista do mercado da família</small></span>
         </a>
+        <a class="hero-app" href="#mark" style="--cor: var(--mark)">
+          <img src="img/lily-mark.svg" alt="" width="48" height="48">
+          <span><strong>lily.mark</strong><small>Onde você parou na série</small></span>
+        </a>
       </div>
     </div>
   </section>
@@ -200,15 +224,17 @@
   <!-- ======================= A FLOR ======================= -->
   <section class="flor largura" aria-labelledby="flor-titulo">
     <div class="flor-desenho revelar" aria-hidden="true">
-      <svg viewBox="40 22 192 200" data-flor>
+      <svg viewBox="40 12 192 210" data-flor>
         <defs>
           <linearGradient id="fp-player" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeef3"/><stop offset="1" stop-color="#E8A0BA"/></linearGradient>
           <linearGradient id="fp-assistant" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4f0d6"/><stop offset="1" stop-color="#3ddc84"/></linearGradient>
           <linearGradient id="fp-cesta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c2"/><stop offset="1" stop-color="#FFD43B"/></linearGradient>
           <linearGradient id="fp-cleaner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff3fa"/><stop offset="1" stop-color="#3cc6d8"/></linearGradient>
+          <linearGradient id="fp-mark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a8f"/><stop offset=".55" stop-color="#D6403A"/></linearGradient>
           <linearGradient id="fp-vinyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9b8"/><stop offset="1" stop-color="#f0a35e"/></linearGradient>
         </defs>
         <path d="M136 116 C136 150 130 176 118 204" fill="none" stroke="#ece7ee" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+        <path data-petala="mark" d="M136 112 C108 92 110 52 136 22 C162 52 164 92 136 112 Z" fill="url(#fp-mark)"/>
         <path data-petala="cleaner" d="M136 108 C116 92 100 70 96 44 C118 52 134 76 136 108 Z" fill="url(#fp-cleaner)"/>
         <path data-petala="vinyl" d="M136 108 C156 92 172 70 176 44 C154 52 138 76 136 108 Z" fill="url(#fp-vinyl)"/>
         <path data-petala="assistant" d="M136 112 C112 110 86 96 72 74 C66 64 58 66 58 76 C58 88 70 96 84 100 C102 106 120 110 136 112 Z" fill="url(#fp-assistant)"/>
@@ -217,14 +243,15 @@
       </svg>
     </div>
     <div class="flor-texto revelar">
-      <h2 id="flor-titulo">Cinco apps, uma flor</h2>
-      <p>Cada pétala do lírio é um app da família. Eles não dependem um do outro: use só o que fizer falta. Todos são grátis, sem anúncio, sem criar conta e com o código aberto no GitHub.</p>
+      <h2 id="flor-titulo">Seis apps, uma flor</h2>
+      <p>Cada pétala do lírio é um app da família, e são seis, como num lírio de verdade. Eles não dependem um do outro: use só o que fizer falta. Todos são grátis, sem anúncio, sem criar conta e com o código aberto no GitHub.</p>
       <ul class="flor-apps">
         <li><a href="#player" data-app="player" style="--cor: var(--player)"><strong>Player</strong><span>sua música</span></a></li>
         <li><a href="#assistant" data-app="assistant" style="--cor: var(--assistant)"><strong>Terminal Assistant</strong><span>comandos do terminal</span></a></li>
         <li><a href="#cesta" data-app="cesta" style="--cor: var(--cesta)"><strong>Cesta</strong><span>a lista do mercado</span></a></li>
         <li><a href="#cleaner" data-app="cleaner" style="--cor: var(--cleaner)"><strong>Cleaner</strong><span>limpeza do Linux</span></a></li>
         <li><a href="#vinyl" data-app="vinyl" style="--cor: var(--vinyl)"><strong>Vinyl</strong><span>sua coleção de discos</span></a></li>
+        <li><a href="#mark" data-app="mark" style="--cor: var(--mark)"><strong>Mark</strong><span>onde você parou</span></a></li>
       </ul>
     </div>
   </section>
@@ -553,10 +580,55 @@
     </figure>
   </section>
 
+  <!-- ======================= MARK ======================= -->
+  <section id="mark" class="app largura" style="--cor: var(--mark)">
+    <div class="app-texto revelar">
+      <div class="app-titulo">
+        <img src="img/lily-mark.svg" alt="" width="56" height="56">
+        <div>
+          <h2>lily.mark</h2>
+          <p class="versao">Versão 1.0.0</p>
+        </div>
+      </div>
+      <p>Um marcador de página pra séries e filmes. Guarda o episódio e o minuto em que você parou, não importa onde você assiste. E se vocês assistem juntos, mostra onde cada um parou e avisa: “Não assiste sem mim!”.</p>
+      <ul class="lista">
+        <li>Marca em 3 segundos: um toque em <strong>+1 ep</strong> ou digite <code>3210</code> pra 32:10</li>
+        <li>Capas, temporadas e nome dos episódios vêm do TMDB</li>
+        <li>Assistir junto por link ou QR code, sem conta</li>
+        <li>Lembra onde você assiste, inclusive “Outro”, e isso nunca sai do seu celular</li>
+        <li>Quatro temas: Cinema, Locadora, Bilheteria e Madrugada</li>
+      </ul>
+      <p class="experimente"><span aria-hidden="true">👉</span> Experimente aqui do lado: marque um episódio num celular e veja o outro reclamar. Troque o tema embaixo.</p>
+      <div class="downloads">
+        <a class="botao principal" href="https://lily-mark.pages.dev/">
+          <span>Abrir o lily.mark</span><small>celular ou computador</small>
+        </a>
+        <a class="botao" href="#instalar">
+          <span>Instalar no celular</span><small>Android e iPhone</small>
+        </a>
+      </div>
+      <a class="link-codigo" href="https://github.com/AnarkiaDev/lily.mark" rel="noopener">Ver o código no GitHub →</a>
+    </div>
+
+    <figure class="vitrine revelar">
+      <div class="mark-demo" data-mark data-estilo="cinema" aria-label="Demonstração do lily.mark">
+        <div class="mark-fone" data-fone="leo"></div>
+        <div class="mark-fio" aria-hidden="true"><i></i></div>
+        <div class="mark-fone" data-fone="bia"></div>
+      </div>
+      <figcaption class="temas" role="tablist" aria-label="Temas do lily.mark">
+        <button role="tab" aria-selected="true" data-estilo="cinema" style="--amostra:#D6403A">Cinema</button>
+        <button role="tab" aria-selected="false" data-estilo="locadora" style="--amostra:#FFD21F">Locadora</button>
+        <button role="tab" aria-selected="false" data-estilo="bilheteria" style="--amostra:#F4EAD5">Bilheteria</button>
+        <button role="tab" aria-selected="false" data-estilo="madrugada" style="--amostra:#8E7CC3">Madrugada</button>
+      </figcaption>
+    </figure>
+  </section>
+
   <!-- ======================= INSTALAR ======================= -->
   <section id="instalar" class="instalar largura">
     <h2 class="revelar">Como instalar</h2>
-    <p class="lead pequeno revelar">Os apps de computador não têm instalador: você baixa um arquivo e abre, e nada vai para fora do seu computador. O lily.cesta abre direto no navegador e guarda a lista num servidor só pra família ver junto.</p>
+    <p class="lead pequeno revelar">Os apps de computador não têm instalador: você baixa um arquivo e abre, e nada vai para fora do seu computador. O lily.cesta e o lily.mark abrem direto no navegador e instalam na tela inicial do celular. Só o que você divide com alguém vai pro servidor.</p>
     <div class="passos">
       <article class="passo revelar">
         <h3>Windows</h3>
@@ -577,12 +649,12 @@
         </ol>
       </article>
       <article class="passo revelar">
-        <h3>Celular (lily.cesta)</h3>
+        <h3>Celular (lily.cesta e lily.mark)</h3>
         <ol>
-          <li>Abra <a href="https://lily-cesta.pages.dev/">lily-cesta.pages.dev</a> no celular.</li>
+          <li>Abra <a href="https://lily-cesta.pages.dev/">lily-cesta.pages.dev</a> ou <a href="https://lily-mark.pages.dev/">lily-mark.pages.dev</a> no celular.</li>
           <li><strong>Android:</strong> menu ⋮ do Chrome → <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
           <li><strong>iPhone:</strong> no Safari, toque em Compartilhar → <strong>Adicionar à Tela de Início</strong>.</li>
-          <li>Pra chamar a família, toque em <strong>Chamar a família</strong> e mande o link ou mostre o QR code.</li>
+          <li>Pra chamar a família na cesta, toque em <strong>Chamar a família</strong>; no mark, abra a série e toque em <strong>Assistir junto</strong>. Mande o link ou mostre o QR code.</li>
         </ol>
       </article>
     </div>
