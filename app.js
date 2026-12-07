@@ -121,24 +121,6 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Números contando
-   * ------------------------------------------------------------------ */
-  document.querySelectorAll("[data-contar]").forEach(function (el) {
-    var alvo = +el.dataset.contar;
-    if (calmo || alvo === 0) { el.textContent = alvo; return; }
-    var feito = false;
-    quandoVisivel(el, function () {
-      if (feito) return; feito = true;
-      var ini = performance.now(), dur = 1300;
-      (function q(t) {
-        var k = Math.min(1, (t - ini) / dur), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = Math.round(alvo * e);
-        if (k < 1) requestAnimationFrame(q);
-      })(ini);
-    });
-  });
-
-  /* ------------------------------------------------------------------ *
    * Inclinação leve das telas com o mouse
    * ------------------------------------------------------------------ */
   if (!calmo && window.matchMedia("(hover: hover)").matches) {

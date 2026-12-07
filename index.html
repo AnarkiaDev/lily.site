@@ -111,6 +111,24 @@
         "price": "0",
         "priceCurrency": "BRL"
       }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "lily.cesta",
+      "url": "https://lily-ecosystem.pages.dev/#cesta",
+      "description": "A lista de compras da casa, compartilhada com a família. Funciona sem internet no mercado.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Android, iOS, Windows, Linux (navegador)",
+      "softwareVersion": "1.0.0",
+      "installUrl": "https://lily-cesta.pages.dev/",
+      "author": {
+        "@id": "https://lily-ecosystem.pages.dev/#anarkia"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "BRL"
+      }
     }
   ]
 }
@@ -120,6 +138,7 @@
   <link rel="preload" href="dados/comandos.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+  <script type="module" src="cesta-demo.js"></script>
 </head>
 <body>
 
@@ -134,6 +153,7 @@
       <a href="#assistant">Terminal Assistant</a>
       <a href="#cleaner">Cleaner</a>
       <a href="#vinyl">Vinyl</a>
+      <a href="#cesta">Cesta</a>
       <a href="#instalar">Como instalar</a>
       <a href="https://github.com/AnarkiaDev" rel="noopener">GitHub</a>
     </nav>
@@ -146,12 +166,12 @@
   <section class="hero">
     <canvas class="particulas" aria-hidden="true"></canvas>
     <div class="largura hero-conteudo">
-      <p class="sobretitulo revelar">Gratuito · Código aberto · Windows e Linux</p>
+      <p class="sobretitulo revelar">Gratuito · Código aberto · Windows, Linux e celular</p>
       <h1 class="revelar">
         Apps pequenos para<br>
-        <span class="rotativo" data-frases='["ouvir sua música.", "achar aquele comando.", "limpar o sistema.", "arrumar sua coleção.", "o seu dia a dia."]'>o seu dia a dia.</span><span class="cursor" aria-hidden="true"></span>
+        <span class="rotativo" data-frases='["ouvir sua música.", "achar aquele comando.", "limpar o sistema.", "arrumar sua coleção.", "fazer a lista do mercado.", "o seu dia a dia."]'>o seu dia a dia.</span><span class="cursor" aria-hidden="true"></span>
       </h1>
-      <p class="lead revelar">Lily é uma família de programas simples e leves: um player de música com temas cheios de personalidade, um assistente com os comandos do terminal sempre à mão, um limpador que não quebra o seu Linux e um organizador que transforma a sua pasta de músicas numa coleção de discos.</p>
+      <p class="lead revelar">Lily é uma família de programas simples e leves: um player de música com temas cheios de personalidade, um assistente com os comandos do terminal sempre à mão, um limpador que não quebra o seu Linux, um organizador que transforma a sua pasta de músicas numa coleção de discos e uma lista de compras que a família inteira usa junto, pelo celular.</p>
       <div class="hero-apps revelar">
         <a class="hero-app" href="#player" style="--cor: var(--player)">
           <img src="img/lily-player.svg" alt="" width="48" height="48">
@@ -169,16 +189,44 @@
           <img src="img/lily-vinyl.svg" alt="" width="48" height="48">
           <span><strong>Lily Vinyl</strong><small>Sua pasta de músicas arrumada</small></span>
         </a>
+        <a class="hero-app" href="#cesta" style="--cor: var(--cesta)">
+          <img src="img/lily-cesta.svg" alt="" width="48" height="48">
+          <span><strong>lily.cesta</strong><small>A lista do mercado da família</small></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ======================= NÚMEROS ======================= -->
-  <section class="numeros largura revelar" aria-label="Lily em números">
-    <div><strong data-contar="4">0</strong><span>apps</span></div>
-    <div><strong data-contar="231">0</strong><span>comandos no Assistant</span></div>
-    <div><strong data-contar="22">0</strong><span>temas, somando todos</span></div>
-    <div><strong>R$&nbsp;<span data-contar="0">0</span></strong><span>pra sempre</span></div>
+  <!-- ======================= A FLOR ======================= -->
+  <section class="flor largura" aria-labelledby="flor-titulo">
+    <div class="flor-desenho revelar" aria-hidden="true">
+      <svg viewBox="40 22 192 200" data-flor>
+        <defs>
+          <linearGradient id="fp-player" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeef3"/><stop offset="1" stop-color="#E8A0BA"/></linearGradient>
+          <linearGradient id="fp-assistant" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4f0d6"/><stop offset="1" stop-color="#3ddc84"/></linearGradient>
+          <linearGradient id="fp-cesta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c2"/><stop offset="1" stop-color="#FFD43B"/></linearGradient>
+          <linearGradient id="fp-cleaner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff3fa"/><stop offset="1" stop-color="#3cc6d8"/></linearGradient>
+          <linearGradient id="fp-vinyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9b8"/><stop offset="1" stop-color="#f0a35e"/></linearGradient>
+        </defs>
+        <path d="M136 116 C136 150 130 176 118 204" fill="none" stroke="#ece7ee" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+        <path data-petala="cleaner" d="M136 108 C116 92 100 70 96 44 C118 52 134 76 136 108 Z" fill="url(#fp-cleaner)"/>
+        <path data-petala="vinyl" d="M136 108 C156 92 172 70 176 44 C154 52 138 76 136 108 Z" fill="url(#fp-vinyl)"/>
+        <path data-petala="assistant" d="M136 112 C112 110 86 96 72 74 C66 64 58 66 58 76 C58 88 70 96 84 100 C102 106 120 110 136 112 Z" fill="url(#fp-assistant)"/>
+        <path data-petala="cesta" d="M136 112 C160 110 186 96 200 74 C206 64 214 66 214 76 C214 88 202 96 188 100 C170 106 152 110 136 112 Z" fill="url(#fp-cesta)"/>
+        <path data-petala="player" d="M136 116 C116 98 114 68 136 40 C158 68 156 98 136 116 Z" fill="url(#fp-player)"/>
+      </svg>
+    </div>
+    <div class="flor-texto revelar">
+      <h2 id="flor-titulo">Cinco apps, uma flor</h2>
+      <p>Cada pétala do lírio é um app da família. Eles não dependem um do outro: use só o que fizer falta. Todos são grátis, sem anúncio, sem criar conta e com o código aberto no GitHub.</p>
+      <ul class="flor-apps">
+        <li><a href="#player" data-app="player" style="--cor: var(--player)"><strong>Player</strong><span>sua música</span></a></li>
+        <li><a href="#assistant" data-app="assistant" style="--cor: var(--assistant)"><strong>Terminal Assistant</strong><span>comandos do terminal</span></a></li>
+        <li><a href="#cesta" data-app="cesta" style="--cor: var(--cesta)"><strong>Cesta</strong><span>a lista do mercado</span></a></li>
+        <li><a href="#cleaner" data-app="cleaner" style="--cor: var(--cleaner)"><strong>Cleaner</strong><span>limpeza do Linux</span></a></li>
+        <li><a href="#vinyl" data-app="vinyl" style="--cor: var(--vinyl)"><strong>Vinyl</strong><span>sua coleção de discos</span></a></li>
+      </ul>
+    </div>
   </section>
 
   <!-- ======================= PLAYER ======================= -->
@@ -447,10 +495,68 @@
     </figure>
   </section>
 
+  <!-- ======================= CESTA ======================= -->
+  <section id="cesta" class="app largura" style="--cor: var(--cesta)">
+    <div class="app-texto revelar">
+      <div class="app-titulo">
+        <img src="img/lily-cesta.svg" alt="" width="56" height="56">
+        <div>
+          <h2>lily.cesta</h2>
+          <p class="versao">Versão 1.0.0</p>
+        </div>
+      </div>
+      <p>A lista de compras da casa, compartilhada com a família. Quem está em casa anota, quem está no mercado já vê. Abre pelo link e instala na tela inicial do celular, sem loja de apps.</p>
+      <ul class="lista">
+        <li>Escreva “2 leite” ou “arroz 5kg” e o item vai sozinho pro corredor certo</li>
+        <li>Funciona sem sinal no mercado; as mudanças vão quando a internet volta</li>
+        <li>A família entra por um link ou QR code, sem e-mail nem senha</li>
+        <li>Lembra o preço da última compra e quanto a casa gastou no mês</li>
+      </ul>
+      <p class="experimente"><span aria-hidden="true">👉</span> Experimente aqui do lado: anote algo em casa, veja chegar no mercado e corte a internet do mercado.</p>
+      <div class="downloads">
+        <a class="botao principal" href="https://lily-cesta.pages.dev/">
+          <span>Abrir o lily.cesta</span><small>celular ou computador</small>
+        </a>
+        <a class="botao" href="#instalar">
+          <span>Instalar no celular</span><small>Android e iPhone</small>
+        </a>
+      </div>
+      <a class="link-codigo" href="https://github.com/AnarkiaDev/lily.cesta" rel="noopener">Ver o código no GitHub →</a>
+    </div>
+
+    <figure class="vitrine revelar">
+      <div class="cesta-demo" data-cesta aria-label="Demonstração do lily.cesta">
+        <div class="cesta-fone" data-fone="casa">
+          <div class="cesta-fone-topo">
+            <span class="cesta-onde">Em casa</span>
+            <strong>Casa</strong>
+            <span class="cesta-status" data-status>Em dia</span>
+          </div>
+          <div class="cesta-lista" data-lista></div>
+          <form class="cesta-add" data-add autocomplete="off">
+            <input data-entrada maxlength="40" placeholder="O que está faltando?" aria-label="Anotar um item na lista (em casa)">
+            <button aria-label="Pôr na lista">+</button>
+          </form>
+        </div>
+        <div class="cesta-fio" aria-hidden="true"><i></i></div>
+        <div class="cesta-fone" data-fone="mercado">
+          <div class="cesta-fone-topo">
+            <span class="cesta-onde">No mercado</span>
+            <strong>Casa</strong>
+            <span class="cesta-status" data-status>Em dia</span>
+          </div>
+          <div class="cesta-lista" data-lista></div>
+          <button type="button" class="cesta-sinal" data-sinal aria-pressed="false">Cortar a internet</button>
+        </div>
+      </div>
+      <figcaption class="cesta-legenda">Toque num item no celular do mercado pra pôr no carrinho.</figcaption>
+    </figure>
+  </section>
+
   <!-- ======================= INSTALAR ======================= -->
   <section id="instalar" class="instalar largura">
     <h2 class="revelar">Como instalar</h2>
-    <p class="lead pequeno revelar">Não tem instalador: você baixa um arquivo e abre. Nada vai para fora do seu computador.</p>
+    <p class="lead pequeno revelar">Os apps de computador não têm instalador: você baixa um arquivo e abre, e nada vai para fora do seu computador. O lily.cesta abre direto no navegador e guarda a lista num servidor só pra família ver junto.</p>
     <div class="passos">
       <article class="passo revelar">
         <h3>Windows</h3>
@@ -468,6 +574,15 @@
           <li>Dê permissão de execução: botão direito → Propriedades → “Permitir executar”, ou no terminal:
             <pre><code>chmod +x Lily-*.AppImage</code></pre></li>
           <li>Abra com dois cliques. Suas configurações ficam em <code>~/.config/lily</code>.</li>
+        </ol>
+      </article>
+      <article class="passo revelar">
+        <h3>Celular (lily.cesta)</h3>
+        <ol>
+          <li>Abra <a href="https://lily-cesta.pages.dev/">lily-cesta.pages.dev</a> no celular.</li>
+          <li><strong>Android:</strong> menu ⋮ do Chrome → <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+          <li><strong>iPhone:</strong> no Safari, toque em Compartilhar → <strong>Adicionar à Tela de Início</strong>.</li>
+          <li>Pra chamar a família, toque em <strong>Chamar a família</strong> e mande o link ou mostre o QR code.</li>
         </ol>
       </article>
     </div>
