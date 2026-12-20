@@ -115,6 +115,9 @@ h2 { font-size: 32px; line-height: 1.15; letter-spacing: -.01em; margin: 0; }
 .botao.principal:hover { filter: brightness(1.08); }
 .link-codigo { color: var(--fraco); font-size: 14px; text-decoration: none; }
 .link-codigo:hover { color: var(--cor); }
+.link-apoio { margin-left: 18px; }
+.rodape-apoio { color: var(--player); text-decoration: none; font-weight: 600; }
+.rodape-apoio:hover { text-decoration: underline; }
 
 /* ---------- vitrine de temas ---------- */
 .vitrine { margin: 0; }
