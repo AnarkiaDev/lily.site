@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apoiar o Lily</title>
+<meta name="description" content="Os apps do Lily são grátis, sem anúncio e sem conta. Se algum deles faz parte do seu dia, dá pra me pagar um café pelo Pix.">
+<meta property="og:title" content="Apoiar o Lily">
+<meta property="og:description" content="Os apps do Lily são grátis, sem anúncio e sem conta. Dá pra apoiar pelo Pix ou pelo GitHub Sponsors.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#0f0d11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://lily-ecosystem.pages.dev/apoiar">
+<style>
+  :root {
+    --fundo: #0f0d11;
+    --cartao: #17141a;
+    --borda: #2a2530;
+    --texto: #ece7ee;
+    --fraco: #a39aa8;
+    --rosa: #E8A0BA;
+    --rosa-tinta: #2a1420;
+    --verde: #5fd39a;
+    --raio: 16px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(1200px 600px at 20% -10%, rgba(233, 163, 195, .10), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(95, 211, 154, .07), transparent 60%),
+      var(--fundo);
+    color: var(--texto);
+    font: 400 1rem/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .topo {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .9rem 1.25rem;
+    background: rgba(15, 13, 17, .85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borda);
+  }
+  .topo a { text-decoration: none; }
+  .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+  .topo a.voltar { font-weight: 500; font-size: .95rem; color: var(--fraco); }
+  .topo a.voltar:hover { color: var(--texto); }
+
+  main { max-width: 560px; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+  .selo { margin: 0; color: var(--fraco); font-size: .9rem; letter-spacing: .02em; }
+  h1 { margin: .35rem 0 .75rem; font-size: clamp(2rem, 7vw, 2.6rem); line-height: 1.1; letter-spacing: -.02em; }
+  h1 span {
+    background: linear-gradient(90deg, #e9a3c3, #f2c38b 45%, #5fd39a);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .intro { margin: 0 0 2rem; color: var(--fraco); font-size: 1.05rem; }
+
+  .cartao {
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 1.4rem;
+  }
+  .cartao + .cartao { margin-top: 1rem; }
+  .cartao h2 { margin: 0 0 .25rem; font-size: 1.15rem; }
+  .cartao > p { margin: 0; color: var(--fraco); }
+
+  .valores {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem;
+    margin: 1.1rem 0 1.25rem; padding: 0; border: 0;
+  }
+  .valores legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .valores label {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem;
+    min-height: 64px; padding: .45rem .3rem;
+    border: 1px solid var(--borda); border-radius: 12px;
+    background: #141216; cursor: pointer; text-align: center;
+    transition: border-color .15s, background .15s;
+  }
+  .valores label:hover { border-color: #463f4b; }
+  .valores input { position: absolute; opacity: 0; pointer-events: none; }
+  .valores .emoji { font-size: 1.2rem; line-height: 1; }
+  .valores b { font-size: .95rem; }
+  .valores small { color: var(--fraco); font-size: .75rem; line-height: 1.2; }
+  .valores label:has(input:checked) { border-color: var(--rosa); background: rgba(233, 163, 195, .10); }
+  .valores label:has(input:focus-visible) { outline: 2px solid var(--rosa); outline-offset: 2px; }
+
+  .pix { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; }
+  .qr {
+    width: 168px; aspect-ratio: 1; padding: 10px;
+    background: #fff; border-radius: 12px;
+  }
+  .qr svg { display: block; width: 100%; height: 100%; }
+  .pix-texto p { margin: 0 0 .9rem; color: var(--fraco); font-size: .95rem; }
+  .pix-texto p b { color: var(--texto); }
+
+  .botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+    min-height: 48px; padding: 0 1.2rem; width: 100%;
+    border: 1px solid transparent; border-radius: 999px;
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .botao-rosa { background: var(--rosa); color: var(--rosa-tinta); }
+  .botao-rosa:hover { filter: brightness(1.06); }
+  .botao-borda { background: transparent; color: var(--texto); border-color: var(--borda); }
+  .botao-borda:hover { border-color: #463f4b; background: #201c23; }
+  .botao.copiado { background: var(--verde); color: #0c2418; }
+
+  .recebedor { margin: 1rem 0 0; color: var(--fraco); font-size: .85rem; }
+  .recebedor b { color: var(--texto); font-weight: 600; }
+
+  .obrigado { margin: 2.25rem 0 0; text-align: center; color: var(--fraco); }
+  .rodape { border-top: 1px solid var(--borda); color: var(--fraco); font-size: 14px; text-align: center; padding: 26px 20px; }
+
+  @media (max-width: 520px) {
+    main { padding-top: 1.75rem; }
+    .valores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pix { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    /* No celular o QR serve pouco (ele está no próprio celular): o botão vem primeiro. */
+    .pix-texto { order: -1; width: 100%; }
+    .qr { width: 156px; }
+    .recebedor { text-align: center; margin-top: 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <a class="marca" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span>Lily</span></a>
+  <a class="voltar" href="/">← Voltar pros apps</a>
+</header>
+
+<main>
+  <p class="selo">Grátis · Sem anúncio · Sem conta · Código aberto</p>
+  <h1>Apoiar o <span>Lily</span></h1>
+  <p class="intro">Os seis apps do Lily são feitos por uma pessoa só, nas horas vagas. Nenhum deles tem anúncio, pede conta ou vende seus dados, e vai continuar assim. Se algum faz parte do seu dia, dá pra me pagar um café.</p>
+
+  <section class="cartao" aria-labelledby="t-pix">
+    <h2 id="t-pix">Pix</h2>
+    <p>Escolha um valor ou deixe que você decide no app do banco.</p>
+
+    <fieldset class="valores">
+      <legend>Valor do apoio</legend>
+      <label><input type="radio" name="valor" value="5"><span class="emoji" aria-hidden="true">☕</span><b>R$ 5</b><small>um café</small></label>
+      <label><input type="radio" name="valor" value="10"><span class="emoji" aria-hidden="true">🍰</span><b>R$ 10</b><small>café e bolo</small></label>
+      <label><input type="radio" name="valor" value="25"><span class="emoji" aria-hidden="true">🍕</span><b>R$ 25</b><small>uma pizza</small></label>
+      <label><input type="radio" name="valor" value="" checked><span class="emoji" aria-hidden="true">💜</span><b>Você</b><small>escolhe</small></label>
+    </fieldset>
+
+    <div class="pix">
+      <div class="qr" id="qr" role="img" aria-label="QR code do Pix"></div>
+      <div class="pix-texto">
+        <p id="instrucao">No app do banco, vá em <b>Pix → Ler QR code</b>. Se estiver no celular, copie o código e use <b>Pix copia e cola</b>.</p>
+        <button class="botao botao-rosa" type="button" id="copiar">Copiar código Pix</button>
+      </div>
+    </div>
+    <p class="recebedor">No banco, vai aparecer <b>Pedro H C Lucio</b> (Betim). Sou eu, o Anarkia.</p>
+  </section>
+
+  <section class="cartao" aria-labelledby="t-cartao">
+    <h2 id="t-cartao">Cartão ou de fora do Brasil</h2>
+    <p style="margin-bottom:1rem">Pelo GitHub Sponsors dá pra apoiar com cartão, uma vez ou todo mês.</p>
+    <a class="botao botao-borda" href="https://github.com/sponsors/AnarkiaDev" target="_blank" rel="noopener">Apoiar no GitHub Sponsors</a>
+  </section>
+
+  <p class="obrigado">Obrigado por usar o Lily. 🌸</p>
+</main>
+
+<footer class="rodape">Lily · feito por <a href="https://github.com/AnarkiaDev" rel="noopener">Anarkia</a></footer>
+
+<script src="/apoiar/qrcode.js"></script>
+<script>
+// Gera o "Pix copia e cola" (BR Code, padrão EMV do Banco Central) com ou sem
+// valor. É um Pix estático: a mesma chave serve pra qualquer valor, e o valor
+// só vai dentro do código quando a pessoa escolhe um.
+const PIX = {
+  chave: "13dc013c-8db4-4b6f-b310-5e215f5043b1", // chave aleatória
+  nome: "PEDRO H C LUCIO",                       // até 25 letras, sem acento
+  cidade: "BETIM",                               // até 15 letras, sem acento
+};
+
+const campo = (id, valor) => id + String(valor.length).padStart(2, "0") + valor;
+
+function crc16(texto) {
+  let crc = 0xffff;
+  for (const byte of new TextEncoder().encode(texto)) {
+    crc ^= byte << 8;
+    for (let i = 0; i < 8; i++) crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
+  }
+  return crc.toString(16).toUpperCase().padStart(4, "0");
+}
+
+function codigoPix(valor) {
+  const conta = campo("00", "br.gov.bcb.pix") + campo("01", PIX.chave);
+  let codigo =
+    campo("00", "01") +
+    campo("01", "11") +                        // 11 = QR estático (reutilizável)
+    campo("26", conta) +
+    campo("52", "0000") +
+    campo("53", "986") +                       // 986 = real
+    (valor ? campo("54", Number(valor).toFixed(2)) : "") +
+    campo("58", "BR") +
+    campo("59", PIX.nome) +
+    campo("60", PIX.cidade) +
+    campo("62", campo("05", "***"));
+  codigo += "6304";
+  return codigo + crc16(codigo);
+}
+
+const $ = (s) => document.querySelector(s);
+let atual = "";
+
+function desenhar() {
+  const valor = document.querySelector('input[name="valor"]:checked').value;
+  atual = codigoPix(valor);
+  const qr = qrcode(0, "M");
+  qr.addData(atual);
+  qr.make();
+  $("#qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  $("#qr").setAttribute("aria-label", valor ? `QR code do Pix de R$ ${valor}` : "QR code do Pix, valor livre");
+  $("#instrucao").innerHTML = valor
+    ? `No app do banco, vá em <b>Pix → Ler QR code</b>. O valor de <b>R$ ${valor},00</b> já vem preenchido. No celular, copie o código e use <b>Pix copia e cola</b>.`
+    : `No app do banco, vá em <b>Pix → Ler QR code</b> e digite o valor que quiser. No celular, copie o código e use <b>Pix copia e cola</b>.`;
+  const botao = $("#copiar");
+  botao.classList.remove("copiado");
+  botao.textContent = valor ? `Copiar código Pix de R$ ${valor}` : "Copiar código Pix";
+}
+
+document.querySelectorAll('input[name="valor"]').forEach((r) => r.addEventListener("change", desenhar));
+
+$("#copiar").addEventListener("click", async () => {
+  const botao = $("#copiar");
+  try {
+    await navigator.clipboard.writeText(atual);
+  } catch {
+    // Navegador sem acesso à área de transferência: mostra o código pra copiar na mão.
+    prompt("Copie o código Pix:", atual);
+    return;
+  }
+  botao.classList.add("copiado");
+  botao.textContent = "Copiado! Agora é só colar no banco";
+  clearTimeout(botao._t);
+  botao._t = setTimeout(desenhar, 4000);
+});
+
+desenhar();
+</script>
+</body>
+</html>
